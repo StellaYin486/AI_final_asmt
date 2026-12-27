@@ -1,0 +1,3 @@
+单人手势实战。用项目里的「宿傩挑战」或「实时手势练习场」启动独立中文世界。G 开始一次识别，V 切换近远程，左键攻击，K 在练习场开战或在结算后再战。/duel hard 进入高压挑战，/focusreset 回到练习场。/focusfx low 减轻闪光并关闭震屏，/focusfx full 恢复，/focusfx voice 切换台词，/focusfx city 切换背景。
+
+Single-player gesture combat. Use the project launchers for the isolated arena, local camera service and rooftop duel. Press G to recognize one gesture, V to switch attack modes, left click to attack and K to start or retry a duel. Use /duel hard for the high-health opponent, /focusreset to return to practice, or /focusfx low, full, voice or city to adjust playback. Rooftop duels require the separate FocusBench and RoofDuel modules in FocusLab.

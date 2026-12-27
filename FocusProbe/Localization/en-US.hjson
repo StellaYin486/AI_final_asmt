@@ -1,0 +1,93 @@
+Mods: {
+	FocusProbe: {
+		Keybinds: {
+			ChangeAttack.DisplayName: Switch between melee and ranged practice
+			ToggleFocus.DisplayName: Start gesture recognition
+		}
+
+		LiveCommand: Toggle live gesture practice (single player)
+		LiveOn: Live gesture practice on
+		LiveOff: Live gesture practice off
+		LiveError: Connection lost. Check the local gesture service.
+		LiveWaiting: Waiting for a gesture
+		LiveReady: Ready to cast
+		LiveEffect: Spell active
+		MeleeUnbound: Unbound
+		MeleeInk: Ranged · Hold to fire
+		MeleeRelease: Charging · Release left click
+		MeleeReleased: Released · Wait for the blast
+		MeleeLetGo: Release now to stop the combo
+		MeleeWait: Wait for blue before clicking
+		MeleeClick: Click
+		MeleeHeld: Held too long · Release as the orb forms
+		MeleeEarly: Too early · Click on blue
+		MeleeExpired: Missed cue · Start the combo again
+		MeleeNow: Click now
+		MeleeChase: Chase
+		MeleeFinish: Fourth strike · Aerial finisher
+		MeleeImpact: Flash hit
+		MeleeMiss: Miss · Chain ended
+		MeleeDone: Four flashes complete
+		MeleeStart: Melee · Aim at target and hold
+		MeleeSwap: switch style
+		VoidCommand: Toggle domain practice (single player)
+		VoidOn: Domain · Replay only, zero damage
+		VoidOff: Domain off · Hand test restored
+		VoidError: Check the local domain replay service
+		VoidWaiting: Domain · Waiting
+		VoidCharge: Domain · Hold seal
+		VoidFire: Domain · Expanding
+		VoidReady: Domain · Replay range
+		VoidRefill: Domain · Recharging
+		VoidOpen: Domain · Time locked
+		VoidClosing: Domain · Dissolving
+		BlueCommand: Toggle Blue practice (single player)
+		BlueOn: Blue range · Replayed steering, zero damage
+		BlueOff: Blue range off · Hand test restored
+		BlueError: Check the local Blue replay service
+		BlueWaiting: Blue · Waiting
+		BlueCharge: Blue · Fist locked
+		BlueFire: Blue · Open palm
+		BlueReady: Blue · Replay range
+		BlueRefill: Blue · Recharging
+		BlueStill: Blue · Stationary
+		BlueLeft: Blue · Left
+		BlueRight: Blue · Right
+		BlueLost: Blue · Tracking lost
+		PurpleCommand: Toggle Purple practice (single player)
+		PurpleOn: Purple range · Replay and simulation only, zero damage
+		PurpleOff: Purple range off · Hand test restored
+		PurpleError: Check the local Purple replay service
+		PurpleWaiting: Purple · Waiting
+		PurpleCharge: Purple · Fusion
+		PurpleFire: Purple · Release
+		PurpleReady: Purple · Practice
+		PurpleRefill: Purple · Recharging
+		PurpleHover: Purple · Fusion complete
+		PurpleFull: Purple · Full release
+		PurpleEarly: Purple · Early release
+		PracticeCommand: Toggle Red practice (single player)
+		PracticeOn: Red practice on · Replay only, zero damage
+		PracticeOff: Red practice off · Hand test restored
+		PracticeError: Start the Red replay service or check the connection
+		PracticeWaiting: Red · Waiting for replay
+		PracticeCharge: Red · Charging
+		PracticeFire: Red · Release
+		PracticeReady: Red · Replay range
+		PracticeRefill: Red · Recharging
+		InkReady: Ink · Hold left click
+		InkWait: Waiting · Offline simulation
+		GuardReady: Guard · Click to shoot · G to replay seal
+		GuardFollow: Piercing strike · Tracking
+		GuardDodge: Locked · A / D to leave the lane
+		GuardHeld: Warning frozen
+		GuardHurt: Piercing strike hit
+		GuardBreak: Pierced · Seal broken
+		GuardMiss: Dodged
+		Connecting: Connecting…
+		Ready: Raise your hand
+		Offline: Recognition service offline
+		HandSeen: Hand detected
+		Disconnected: Recognition interrupted
+	}
+}

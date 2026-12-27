@@ -1,0 +1,93 @@
+Mods: {
+	FocusProbe: {
+		Keybinds: {
+			ChangeAttack.DisplayName: Alterner les attaques en entraînement
+			ToggleFocus.DisplayName: Démarrer la reconnaissance des gestes
+		}
+
+		LiveCommand: Activer ou fermer le stand de gestes en direct (solo)
+		LiveOn: Entraînement gestuel activé
+		LiveOff: Entraînement gestuel désactivé
+		LiveError: Connexion perdue. Vérifiez le service local de reconnaissance.
+		LiveWaiting: En attente du geste
+		LiveReady: Prêt à lancer un sort
+		LiveEffect: Sort en cours
+		MeleeUnbound: Non attribué
+		MeleeInk: Distance · Maintenez le clic
+		MeleeRelease: Charge · Relâchez le clic
+		MeleeReleased: Relâché · Attendez l’explosion
+		MeleeLetGo: Relâchez pour arrêter la série
+		MeleeWait: Attendez le bleu pour cliquer
+		MeleeClick: Clic
+		MeleeHeld: Clic maintenu · Relâchez dès la sphère
+		MeleeEarly: Trop tôt · Attendez le bleu
+		MeleeExpired: Signal manqué · Reprenez la série
+		MeleeNow: Cliquez maintenant
+		MeleeChase: Poursuite
+		MeleeFinish: Frappe aérienne finale
+		MeleeImpact: Éclair réussi
+		MeleeMiss: Raté · Fin de série
+		MeleeDone: Quatre éclairs réussis
+		MeleeStart: Mêlée · Visez et maintenez le clic
+		MeleeSwap: changer de mode
+		VoidCommand: Activer ou fermer le domaine (solo)
+		VoidOn: Domaine · Simulation sans dégâts
+		VoidOff: Retour au test de la main
+		VoidError: Vérifiez le service local
+		VoidWaiting: Domaine · En attente
+		VoidCharge: Domaine · Maintenir
+		VoidFire: Domaine · Expansion
+		VoidReady: Domaine · Simulation
+		VoidRefill: Domaine · Recharge
+		VoidOpen: Domaine · Temps figé
+		VoidClosing: Domaine · Dissipation
+		BlueCommand: Activer ou fermer le stand bleu (solo)
+		BlueOn: Stand bleu · Simulation sans dégâts
+		BlueOff: Retour au test de la main
+		BlueError: Vérifiez le service local
+		BlueWaiting: Bleu · En attente
+		BlueCharge: Bleu · Poing fermé
+		BlueFire: Bleu · Main ouverte
+		BlueReady: Bleu · Simulation
+		BlueRefill: Bleu · Recharge
+		BlueStill: Bleu · Immobile
+		BlueLeft: Bleu · Gauche
+		BlueRight: Bleu · Droite
+		BlueLost: Bleu · Suivi interrompu
+		PurpleCommand: Activer ou fermer le stand violet (solo)
+		PurpleOn: Stand violet · Simulation sans dégâts
+		PurpleOff: Retour au test de la main
+		PurpleError: Vérifiez le service local
+		PurpleWaiting: Violet · En attente
+		PurpleCharge: Violet · Fusion
+		PurpleFire: Violet · Tir
+		PurpleReady: Violet · Simulation
+		PurpleRefill: Violet · Recharge
+		PurpleHover: Violet · Fusion terminée
+		PurpleFull: Violet · Pleine charge
+		PurpleEarly: Violet · Tir anticipé
+		PracticeCommand: Activer ou fermer le stand rouge (solo)
+		PracticeOn: Stand rouge actif · Simulation sans dégâts
+		PracticeOff: Retour au test de la main
+		PracticeError: Vérifiez le service de simulation local
+		PracticeWaiting: Rouge · En attente
+		PracticeCharge: Rouge · Charge
+		PracticeFire: Rouge · Tir
+		PracticeReady: Rouge · Simulation
+		PracticeRefill: Rouge · Recharge
+		InkReady: Encre · Maintenir le clic gauche
+		InkWait: En attente · Simulation locale
+		GuardReady: Protection · Clic pour tirer · G pour le sceau
+		GuardFollow: Attaque perforante · Ciblage
+		GuardDodge: Cible fixée · A / D pour esquiver
+		GuardHeld: Alerte gelée
+		GuardHurt: Attaque perforante
+		GuardBreak: Attaque perforante · Sceau interrompu
+		GuardMiss: Esquive réussie
+		Connecting: Connexion…
+		Ready: Levez la main
+		Offline: Service de reconnaissance hors ligne
+		HandSeen: Main détectée
+		Disconnected: Reconnaissance interrompue
+	}
+}

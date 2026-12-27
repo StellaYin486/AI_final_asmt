@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none'">
+<title>Focus Probe · 手势分类实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081421;color:#e7f2fc;font-family:"Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5;--teal:#71efcf;--line:#2a3e52;--mute:#a3b5c9}main{width:min(1120px,92vw);margin:0 auto 48px}header,.flex{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:23px 0 18px;border-bottom:1px solid var(--line)}.logo{font-size:19px;letter-spacing:1px;font-weight:800;color:white}.pulse{display:inline-flex;align-items:center;gap:3px;margin:0 12px 0 0;vertical-align:middle}.pulse i{background:var(--teal);height:14px;width:3px;border-radius:2px}.pulse i:nth-child(2){height:25px}.pulse i:nth-child(4){height:21px}
+small,.muted,p{color:var(--mute)}p{margin:8px 0 0}small{font-size:13px}.tag{color:var(--teal);font-size:14px}h1{font-size:clamp(26px,3vw,37px);margin:0 0 2px;letter-spacing:.5px}h2{font-size:19px;margin:0}nav{display:flex;gap:6px}button{font:inherit;cursor:pointer;border-radius:8px;padding:10px 16px;color:#c5d4e4;background:#15263a;border:1px solid var(--line)}button:hover{background:#20415a;color:white}button:focus-visible,select:focus-visible{outline:3px solid #ffce80;outline-offset:3px}button[aria-pressed=true]{color:#081421;background:var(--teal);font-weight:700;border-color:var(--teal)}.intro{margin:28px 0}.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}article{border:1px solid #24394b;background:#0f2031;padding:24px;border-radius:17px;min-width:0}.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:22px 0 16px}.grid button{color:var(--teal);background:#143039;padding:9px 0;border-color:#26474c;font:15px/1.5 Menlo,Consolas,monospace}.grid button.miss{color:#ffce80;background:#3c3029;border-color:#685140}.grid button.here{border-color:#f2f8ff;outline:1px solid white;outline-offset:1px}.grid button:hover{background:#335063}.sum{display:flex;gap:25px;padding:16px 0 0;border-top:1px solid var(--line);margin-top:18px}.sum div{display:flex;flex-direction:column;flex:1}.big{font-size:28px;font-weight:650;letter-spacing:-1px;font-variant-numeric:tabular-nums}.missbtn{color:#ffce80;background:transparent;border:0;padding:2px 0;border-bottom:1px dotted;border-radius:0;font-size:14px}.stat{padding:12px 0 14px;display:flex;gap:18px;align-items:baseline}.result{font-size:36px;font-weight:650;color:var(--teal)}.bar{display:grid;grid-template-columns:84px auto 35px;gap:12px;align-items:center;min-height:34px}.track{background:#25364b;height:11px;border-radius:6px;overflow:hidden}.track div{height:100%;border-radius:6px;background:#617d99}.bar.win .track div{background:var(--teal)}.bar b{font-size:15px;color:var(--mute);text-align:right}.bar.win b,.bar.win span{color:var(--teal)}.details{margin-top:18px}.features{display:grid;grid-template-columns:repeat(24,1fr);gap:5px;position:relative;margin:15px 0 0}.features:before{content:"";height:1px;left:0;right:0;position:absolute;top:43px;background:#4d6276}.feature{position:relative;height:108px;border:0;background:transparent;padding:0}.feature:hover{background:#1c3446}.feature i{background:#61ddb8;position:absolute;width:62%;left:19%;border-radius:3px}.feature span{font:11px Menlo,Consolas,monospace;color:#93aac2;position:absolute;bottom:0;left:0;right:0}.feature.sel{background:#233c50}.feature.sel span{color:white}#explain{padding:10px 14px;border-radius:8px;color:#c9dff2;background:#172c42;margin-top:12px;font-size:14px}.intro p,.details p{font-size:14px}footer{padding:18px 0;color:#93abc3;font-size:13px}#notice{margin-top:13px}.num{font-family:Menlo,Consolas,monospace;font-size:15px}.right{color:#8de7d0}.wrong{color:#ffce80}@media(max-width:850px){.layout{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1}.features{grid-template-columns:repeat(12,1fr)}.features:before{display:none}.feature{background:linear-gradient(transparent 42px,#516478 43px,transparent 44px)}}@media(max-width:540px){main{width:94vw}.grid{gap:4px;grid-template-columns:repeat(5,1fr)}.sum{gap:10px}.big{font-size:22px}article{padding:16px}.flex{gap:8px}.logo{font-size:16px}.tag{font-size:12px}.intro{margin:19px 0}.stat{gap:10px}.result{font-size:29px}header .pulse{display:none}.details .flex{flex-wrap:wrap}body{font-size:14px}}
+.try{display:flex;align-items:center;gap:15px;margin-top:12px;flex-wrap:wrap}.try input{flex:auto;min-width:120px;accent-color:var(--teal);cursor:pointer}.try button{font-size:14px;padding:6px 12px}.try label{font-size:14px;color:var(--mute)}.try output{color:#93acff;font-size:14px;min-width:148px}.try output.active{color:var(--teal)}#features .feature.sel{box-shadow:inset 0 -3px #719ebf}#explain{overflow-wrap:anywhere}p{text-wrap:pretty}
+</style>
+<main>
+<header><div class="logo"><span class="pulse"><i></i><i></i><i></i><i></i><i></i></span>FOCUS PROBE</div><span class="tag">●　离线推理　/　RBF SVM</span></header>
+<div class="flex intro"><div><h1>手势分类实验台</h1><p>选一个动作，看模型如何用 24 维特征判断起手。</p></div><nav><button id="val">新时段验证</button><button id="hist">历史测试回放</button></nav></div>
+<div class="layout">
+<article><div class="flex"><h2>动作样本</h2><button class="missbtn" id="mistake">定位误判 ↗</button></div><div id="samples" class="grid"></div>
+<div class="flex"><small>编号沿用采集顺序，前三项为校准</small><small><span class="right">● 一致</span>　<span class="wrong">● 误判</span></small></div>
+<div class="sum"><div><small>分类正确</small><span id="count" class="big"></span></div><div><small>准确率</small><span id="acc" class="big"></span></div><div><small>宏平均 F1</small><span id="f1" class="big"></span></div></div><p id="notice"></p></article>
+<article><div class="flex"><h2>五类起手预测</h2><span id="selected" class="num"></span></div>
+<div class="stat" aria-live="polite"><span class="result" id="prediction"></span><span id="truth"></span></div><div id="bars"></div>
+<p>五类两两比较，共 10 票。每类最多 4 票，票数不代表概率。</p></article>
+</div>
+<article class="details"><div class="flex"><h2>模型看到了哪些特征</h2><small>与训练均值相比　<span class="right">■ 偏高</span>　<span style="color:#93acff">■ 偏低</span></small></div>
+<div class="features" id="features"></div><div id="explain"></div><div class="try"><label for="vary">试改所选特征</label><input id="vary" type="range" min="0" max="1" step="any"><output id="sim"></output><button id="undo">恢复原值</button></div>
+<p>点选特征并拖动滑杆，模型会单独重算模拟结果。原始数据和评分保持不变。柱高最多显示 3 个标准差。</p></article>
+<footer>在本机直接执行训练所得的核函数和投票。模型只接收首个稳定窗口的数值特征，标签用于评分。完整的蓄力、释放与取消由游戏联动程序另外检验。本页无需网络、相机或游戏。</footer>
+</main>
+<script>
+"use strict";
+const model=/*EXPERIMENT*/;
+const names={purple:"茈",blue:"苍",red:"赫",void:"无量空处",other:"其他"};
+const labels=["实际右手标志","掌面法向 X","掌面法向 Y","掌面法向 Z","掌面正对程度","腕至中指根 X","腕至中指根 Y","腕至中指根 Z","拇指关节角 / π","食指关节角 / π","中指关节角 / π","无名指关节角 / π","小指关节角 / π","拇指尖至腕距离","食指尖至腕距离","中指尖至腕距离","无名指尖至腕距离","小指尖至腕距离","拇指与食指尖间距","拇指与中指尖间距","食指与中指尖间距","食中指尖深度差","指尖位置波动","关节角波动"];
+function predict(x){
+ const z=x.map((v,i)=>(v-model.mean[i])/model.scale[i]);
+ const K=model.support.map(v=>Math.exp(-model.gamma*v.reduce((s,a,k)=>s+(a-z[k])**2,0)));
+ const start=[0];for(const n of model.counts) start.push(start.at(-1)+n);
+ const votes=Array(5).fill(0);let q=0;
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+   let d=model.bias[q++];
+   for(let p=start[i];p<start[i+1];p++)d+=model.coef[j-1][p]*K[p];
+   for(let p=start[j];p<start[j+1];p++)d+=model.coef[i][p]*K[p];
+   votes[d>0?i:j]++;
+ }
+ return {label:model.classes[votes.indexOf(Math.max(...votes))],votes,z};
+}
+const id=k=>document.getElementById(k);
+let group="V", selected=11, rows=[], feature=20;
+function change(g){
+ group=g;rows=model.rows.filter(r=>r.group===g);selected=g==="V"?11:4;
+ id("val").setAttribute("aria-pressed",g==="V");id("hist").setAttribute("aria-pressed",g==="H");
+ id("notice").textContent=g==="V"?"同一位玩家在新时段完成的 30 个动作。五类各 6 个，参与方案选择。":"原测试批次已查看过。此处重新计算五分类，不能视为新版的盲测。";
+ const scores=rows.map(r=>predict(r.x).label);
+ const n=rows.filter((r,i)=>scores[i]===r.target).length;
+ const f1=model.classes.reduce((s,c)=>s+2*rows.filter((r,i)=>r.target===c&&scores[i]===c).length/(rows.filter(r=>r.target===c).length+scores.filter(v=>v===c).length),0)/5;
+ id("count").textContent=n+" / "+rows.length;id("acc").textContent=(100*n/rows.length).toFixed(1)+"%";id("f1").textContent=f1.toFixed(3);
+ id("samples").replaceChildren(...rows.map((r,i)=>{let b=document.createElement("button");b.textContent=String(r.trial).padStart(2,"0");b.dataset.num=r.trial;b.className=scores[i]===r.target?"":"miss";b.onclick=()=>select(r.trial);return b;}));
+ id("mistake").onclick=()=>{const r=rows.find((r,i)=>r.target!==scores[i]);if(r)select(r.trial)};
+ select(selected);
+}
+function select(num){
+ selected=num;let r=rows.find(r=>r.trial===num), out=predict(r.x);
+ for(let b of id("samples").children){b.classList.toggle("here",+b.dataset.num===num);b.setAttribute("aria-current",+b.dataset.num===num?"true":"false");}
+ id("selected").textContent=group+" / "+String(num).padStart(2,"0");id("prediction").textContent=names[out.label];
+ id("truth").textContent="标注为"+(r.target==="other"?"其他手势":"「"+names[r.target]+"」");id("truth").className=r.target===out.label?"right":"wrong";
+ id("bars").innerHTML=["purple","red","blue","void","other"].map(k=>{let n=out.votes[model.classes.indexOf(k)];return '<div class="bar '+(out.label===k?"win":"")+'"><span>'+names[k]+'</span><div class="track"><div style="width:'+n*25+'%"></div></div><b>'+n+' 票</b></div>'}).join("");
+ let highlight=i=>{feature=i;[...id("features").children].forEach((b,j)=>b.classList.toggle("sel",i===j));id("explain").textContent=(i+1)+"　"+labels[i]+"　｜　原值 "+r.x[i].toFixed(3)+"　 标准化 "+out.z[i].toFixed(3);
+ const v=id("vary");v.min=Math.min(model.lo[i],r.x[i]);v.max=Math.max(model.hi[i],r.x[i]);v.step=i===0?"1":"any";v.value=r.x[i];
+ function simulate(){
+   const copy=r.x.slice();copy[i]=+v.value;const guess=predict(copy).label;
+   id("sim").textContent=copy[i].toFixed(3)+"　→　"+names[guess];
+   id("sim").classList.toggle("active",guess!==out.label);
+ }
+ v.oninput=simulate;id("undo").onclick=()=>{v.value=r.x[i];simulate()};simulate();};
+ id("features").replaceChildren(...out.z.map((z,i)=>{let b=document.createElement("button");b.className="feature";b.title=labels[i];b.setAttribute("aria-label",labels[i]);let height=Math.max(2,Math.min(40,Math.abs(z)*40/3));b.innerHTML='<i style="height:'+height+'px;top:'+(z>0?43-height:43)+'px;background:'+(z>0?"#6bdfbc":"#93acff")+'"></i><span>'+(i+1)+'</span>';b.onclick=()=>highlight(i);b.onfocus=()=>highlight(i);return b}));highlight(feature);
+}
+id("val").onclick=()=>change("V");id("hist").onclick=()=>change("H");change("V");
+</script></html>

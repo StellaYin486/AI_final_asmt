@@ -1,0 +1,1368 @@
+{
+  "note": "单人五个批次。V 用于开发和模型选择。H 仅在原规则首次测试时独立。固定回放已经见过 H，不作为新真人结果。",
+  "first_window": {
+    "classes": [
+      "purple",
+      "red",
+      "blue",
+      "void",
+      "other"
+    ],
+    "features": 24,
+    "training": 87,
+    "groups": [
+      "A",
+      "B",
+      "C"
+    ],
+    "models": {
+      "logistic": {
+        "out_of_fold": {
+          "correct": 87,
+          "n": 87,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "matrix": [
+            [
+              17,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              18
+            ]
+          ]
+        },
+        "validation": {
+          "correct": 28,
+          "n": 30,
+          "accuracy": 0.9333333333333333,
+          "macro_f1": 0.9314285714285713,
+          "matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              6
+            ]
+          ]
+        }
+      },
+      "svm": {
+        "out_of_fold": {
+          "correct": 85,
+          "n": 87,
+          "accuracy": 0.9770114942528736,
+          "macro_f1": 0.9770318705802576,
+          "matrix": [
+            [
+              17,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              15,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              17
+            ]
+          ]
+        },
+        "validation": {
+          "correct": 29,
+          "n": 30,
+          "accuracy": 0.9666666666666667,
+          "macro_f1": 0.9664335664335665,
+          "matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              6
+            ]
+          ]
+        },
+        "historical_replay": {
+          "correct": 39,
+          "n": 40,
+          "accuracy": 0.975,
+          "macro_f1": 0.9749019607843138,
+          "matrix": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ]
+          ]
+        },
+        "refit_matches_deployment": 157
+      },
+      "forest": {
+        "out_of_fold": {
+          "correct": 84,
+          "n": 87,
+          "accuracy": 0.9655172413793104,
+          "macro_f1": 0.9649517374517375,
+          "matrix": [
+            [
+              17,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              15,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              16
+            ]
+          ]
+        },
+        "validation": {
+          "correct": 29,
+          "n": 30,
+          "accuracy": 0.9666666666666667,
+          "macro_f1": 0.9664335664335665,
+          "matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              6
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "validation_benchmark_ms": {
+    "logistic": {
+      "n": 90,
+      "warmup": 10,
+      "vector": {
+        "p50_ms": 0.129833,
+        "p95_ms": 0.1922439
+      },
+      "predict": {
+        "p50_ms": 0.1004995,
+        "p95_ms": 0.14946089999999998
+      },
+      "total": {
+        "p50_ms": 0.230604,
+        "p95_ms": 0.3347796499999999
+      }
+    },
+    "svm": {
+      "n": 90,
+      "warmup": 10,
+      "vector": {
+        "p50_ms": 0.130875,
+        "p95_ms": 0.18366629999999998
+      },
+      "predict": {
+        "p50_ms": 0.1022705,
+        "p95_ms": 0.16970609999999997
+      },
+      "total": {
+        "p50_ms": 0.234625,
+        "p95_ms": 0.33171454999999994
+      }
+    },
+    "forest": {
+      "n": 90,
+      "warmup": 10,
+      "vector": {
+        "p50_ms": 0.1345,
+        "p95_ms": 0.16908369999999998
+      },
+      "predict": {
+        "p50_ms": 3.018354,
+        "p95_ms": 3.1509776
+      },
+      "total": {
+        "p50_ms": 3.163792,
+        "p95_ms": 3.29178575
+      }
+    }
+  },
+  "validation_initial_joint2": {
+    "rule": {
+      "correct_lock": 23,
+      "wrong_lock": 0,
+      "timely": 17,
+      "wrong_cast": 0,
+      "early": 0,
+      "late": 0,
+      "duplicate": 0,
+      "held": 3,
+      "active_cancel": 2,
+      "protected_cancel": 0,
+      "blue_sign": 4,
+      "blue_stable": 1,
+      "blue_ended": 5,
+      "blue_stopped": 4,
+      "incomplete": 0,
+      "wrong_skill": 0,
+      "unwanted": 0,
+      "shared_locks": 23,
+      "delayed": 0,
+      "max_delay_ms": 0.0,
+      "skills": {
+        "purple": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 4,
+          "response": {
+            "n": 4,
+            "p50_ms": 789.0235,
+            "p95_ms": 917.9220000000001
+          }
+        },
+        "red": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 5,
+          "response": {
+            "n": 5,
+            "p50_ms": 923.686,
+            "p95_ms": 1103.9645999999998
+          }
+        },
+        "blue": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 5,
+          "response": {
+            "n": 5,
+            "p50_ms": 621.4110000000002,
+            "p95_ms": 675.0994000000001
+          }
+        },
+        "void": {
+          "n": 6,
+          "locked": 5,
+          "expected": 4,
+          "timely": 3,
+          "response": {
+            "n": 3,
+            "p50_ms": 1500.1680000000001,
+            "p95_ms": 1500.1689
+          }
+        },
+        "other": {
+          "n": 6,
+          "locked": 0,
+          "expected": 0,
+          "timely": 0
+        }
+      },
+      "identical_to_live": 30,
+      "missed": [
+        16,
+        22
+      ],
+      "lock_ms": {
+        "n": 23,
+        "p50_ms": 286.565,
+        "p95_ms": 321.3465
+      }
+    },
+    "logistic": {
+      "correct_lock": 23,
+      "wrong_lock": 0,
+      "timely": 17,
+      "wrong_cast": 0,
+      "early": 0,
+      "late": 0,
+      "duplicate": 0,
+      "held": 3,
+      "active_cancel": 2,
+      "protected_cancel": 0,
+      "blue_sign": 4,
+      "blue_stable": 1,
+      "blue_ended": 5,
+      "blue_stopped": 4,
+      "incomplete": 0,
+      "wrong_skill": 0,
+      "unwanted": 0,
+      "shared_locks": 23,
+      "delayed": 1,
+      "max_delay_ms": 1000.111,
+      "skills": {
+        "purple": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 4,
+          "response": {
+            "n": 4,
+            "p50_ms": 789.0235,
+            "p95_ms": 917.9220000000001
+          }
+        },
+        "red": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 5,
+          "response": {
+            "n": 5,
+            "p50_ms": 923.686,
+            "p95_ms": 1103.9645999999998
+          }
+        },
+        "blue": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 5,
+          "response": {
+            "n": 5,
+            "p50_ms": 621.4110000000002,
+            "p95_ms": 675.0994000000001
+          }
+        },
+        "void": {
+          "n": 6,
+          "locked": 5,
+          "expected": 4,
+          "timely": 3,
+          "response": {
+            "n": 3,
+            "p50_ms": 1500.1689999999999,
+            "p95_ms": 1500.1708
+          }
+        },
+        "other": {
+          "n": 6,
+          "locked": 0,
+          "expected": 0,
+          "timely": 0
+        }
+      },
+      "identical_to_live": 29,
+      "missed": [
+        16,
+        22
+      ],
+      "lock_ms": {
+        "n": 23,
+        "p50_ms": 286.565,
+        "p95_ms": 1007.4463999999989
+      }
+    },
+    "svm": {
+      "correct_lock": 23,
+      "wrong_lock": 0,
+      "timely": 17,
+      "wrong_cast": 0,
+      "early": 0,
+      "late": 0,
+      "duplicate": 0,
+      "held": 3,
+      "active_cancel": 2,
+      "protected_cancel": 0,
+      "blue_sign": 4,
+      "blue_stable": 1,
+      "blue_ended": 5,
+      "blue_stopped": 4,
+      "incomplete": 0,
+      "wrong_skill": 0,
+      "unwanted": 0,
+      "shared_locks": 23,
+      "delayed": 0,
+      "max_delay_ms": 0.0,
+      "skills": {
+        "purple": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 4,
+          "response": {
+            "n": 4,
+            "p50_ms": 789.0235,
+            "p95_ms": 917.9220000000001
+          }
+        },
+        "red": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 5,
+          "response": {
+            "n": 5,
+            "p50_ms": 923.686,
+            "p95_ms": 1103.9645999999998
+          }
+        },
+        "blue": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 5,
+          "response": {
+            "n": 5,
+            "p50_ms": 621.4110000000002,
+            "p95_ms": 675.0994000000001
+          }
+        },
+        "void": {
+          "n": 6,
+          "locked": 5,
+          "expected": 4,
+          "timely": 3,
+          "response": {
+            "n": 3,
+            "p50_ms": 1500.1680000000001,
+            "p95_ms": 1500.1689
+          }
+        },
+        "other": {
+          "n": 6,
+          "locked": 0,
+          "expected": 0,
+          "timely": 0
+        }
+      },
+      "identical_to_live": 30,
+      "missed": [
+        16,
+        22
+      ],
+      "lock_ms": {
+        "n": 23,
+        "p50_ms": 286.565,
+        "p95_ms": 321.3465
+      }
+    },
+    "forest": {
+      "correct_lock": 23,
+      "wrong_lock": 0,
+      "timely": 17,
+      "wrong_cast": 0,
+      "early": 0,
+      "late": 0,
+      "duplicate": 0,
+      "held": 3,
+      "active_cancel": 2,
+      "protected_cancel": 0,
+      "blue_sign": 4,
+      "blue_stable": 1,
+      "blue_ended": 5,
+      "blue_stopped": 4,
+      "incomplete": 0,
+      "wrong_skill": 0,
+      "unwanted": 0,
+      "shared_locks": 23,
+      "delayed": 0,
+      "max_delay_ms": 0.0,
+      "skills": {
+        "purple": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 4,
+          "response": {
+            "n": 4,
+            "p50_ms": 789.0235,
+            "p95_ms": 917.9220000000001
+          }
+        },
+        "red": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 5,
+          "response": {
+            "n": 5,
+            "p50_ms": 923.686,
+            "p95_ms": 1103.9645999999998
+          }
+        },
+        "blue": {
+          "n": 6,
+          "locked": 6,
+          "expected": 5,
+          "timely": 5,
+          "response": {
+            "n": 5,
+            "p50_ms": 621.4110000000002,
+            "p95_ms": 675.0994000000001
+          }
+        },
+        "void": {
+          "n": 6,
+          "locked": 5,
+          "expected": 4,
+          "timely": 3,
+          "response": {
+            "n": 3,
+            "p50_ms": 1500.1680000000001,
+            "p95_ms": 1500.1689
+          }
+        },
+        "other": {
+          "n": 6,
+          "locked": 0,
+          "expected": 0,
+          "timely": 0
+        }
+      },
+      "identical_to_live": 30,
+      "missed": [
+        16,
+        22
+      ],
+      "lock_ms": {
+        "n": 23,
+        "p50_ms": 286.565,
+        "p95_ms": 321.3465
+      }
+    }
+  },
+  "dev_replay_joint3": {
+    "training/1/rule": {
+      "n": 90,
+      "expected": 57,
+      "locks": 72,
+      "correct_lock": 71,
+      "wrong_lock": 0,
+      "timely": 55,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 4,
+      "held": 9,
+      "blue_sign": 12,
+      "blue_stopped": 10,
+      "blue_ended": 15,
+      "unwanted": 0,
+      "missed": 2,
+      "changed": 0
+    },
+    "training/1/single": {
+      "n": 90,
+      "expected": 57,
+      "locks": 72,
+      "correct_lock": 70,
+      "wrong_lock": 0,
+      "timely": 54,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 4,
+      "held": 9,
+      "blue_sign": 12,
+      "blue_stopped": 10,
+      "blue_ended": 15,
+      "unwanted": 0,
+      "missed": 3,
+      "changed": 1
+    },
+    "training/1/svm": {
+      "n": 90,
+      "expected": 57,
+      "locks": 72,
+      "correct_lock": 70,
+      "wrong_lock": 0,
+      "timely": 54,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 4,
+      "held": 9,
+      "blue_sign": 12,
+      "blue_stopped": 10,
+      "blue_ended": 15,
+      "unwanted": 0,
+      "missed": 3,
+      "changed": 1
+    },
+    "validation/1/rule": {
+      "n": 30,
+      "expected": 19,
+      "locks": 24,
+      "correct_lock": 24,
+      "wrong_lock": 0,
+      "timely": 19,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 2,
+      "held": 3,
+      "blue_sign": 4,
+      "blue_stopped": 4,
+      "blue_ended": 5,
+      "unwanted": 0,
+      "missed": 0,
+      "changed": 0
+    },
+    "validation/1/single": {
+      "n": 30,
+      "expected": 19,
+      "locks": 24,
+      "correct_lock": 23,
+      "wrong_lock": 0,
+      "timely": 18,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 2,
+      "held": 3,
+      "blue_sign": 4,
+      "blue_stopped": 4,
+      "blue_ended": 5,
+      "unwanted": 0,
+      "missed": 1,
+      "changed": 1
+    },
+    "validation/1/svm": {
+      "n": 30,
+      "expected": 19,
+      "locks": 24,
+      "correct_lock": 24,
+      "wrong_lock": 0,
+      "timely": 19,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 2,
+      "held": 3,
+      "blue_sign": 4,
+      "blue_stopped": 4,
+      "blue_ended": 5,
+      "unwanted": 0,
+      "missed": 0,
+      "changed": 0
+    },
+    "training/2/rule": {
+      "n": 90,
+      "expected": 57,
+      "locks": 72,
+      "correct_lock": 42,
+      "wrong_lock": 3,
+      "timely": 27,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 1,
+      "held": 4,
+      "blue_sign": 2,
+      "blue_stopped": 1,
+      "blue_ended": 3,
+      "unwanted": 0,
+      "missed": 30,
+      "changed": 0
+    },
+    "training/2/single": {
+      "n": 90,
+      "expected": 57,
+      "locks": 72,
+      "correct_lock": 18,
+      "wrong_lock": 0,
+      "timely": 12,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 0,
+      "held": 3,
+      "blue_sign": 2,
+      "blue_stopped": 1,
+      "blue_ended": 3,
+      "unwanted": 0,
+      "missed": 45,
+      "changed": 34
+    },
+    "training/2/svm": {
+      "n": 90,
+      "expected": 57,
+      "locks": 72,
+      "correct_lock": 42,
+      "wrong_lock": 0,
+      "timely": 27,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 1,
+      "held": 4,
+      "blue_sign": 2,
+      "blue_stopped": 1,
+      "blue_ended": 3,
+      "unwanted": 0,
+      "missed": 30,
+      "changed": 4
+    },
+    "validation/2/rule": {
+      "n": 30,
+      "expected": 19,
+      "locks": 24,
+      "correct_lock": 12,
+      "wrong_lock": 2,
+      "timely": 8,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 0,
+      "held": 1,
+      "blue_sign": 0,
+      "blue_stopped": 0,
+      "blue_ended": 0,
+      "unwanted": 0,
+      "missed": 11,
+      "changed": 0
+    },
+    "validation/2/single": {
+      "n": 30,
+      "expected": 19,
+      "locks": 24,
+      "correct_lock": 0,
+      "wrong_lock": 0,
+      "timely": 0,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 0,
+      "held": 0,
+      "blue_sign": 0,
+      "blue_stopped": 0,
+      "blue_ended": 0,
+      "unwanted": 0,
+      "missed": 19,
+      "changed": 14
+    },
+    "validation/2/svm": {
+      "n": 30,
+      "expected": 19,
+      "locks": 24,
+      "correct_lock": 11,
+      "wrong_lock": 1,
+      "timely": 8,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "active_cancel": 0,
+      "held": 1,
+      "blue_sign": 0,
+      "blue_stopped": 0,
+      "blue_ended": 0,
+      "unwanted": 0,
+      "missed": 11,
+      "changed": 2
+    }
+  },
+  "stride_note": "1 为原帧率，2 为隔帧抽样。single 强制当前窗同意，svm 可用最近一对正类暂时弥补 other。",
+  "original_joint3_test": {
+    "summary": {
+      "n": 40,
+      "lock_targets": 32,
+      "expected_control": 8,
+      "unwanted": 0,
+      "wrong_skill": 0,
+      "missed": 1,
+      "incomplete": 0,
+      "correct_lock": 31,
+      "wrong_lock": 0,
+      "wrong_cast": 0,
+      "duplicate": 0,
+      "held": 5,
+      "active_cancel": 3,
+      "protected_cancel": 0,
+      "timely": 23,
+      "early": 0,
+      "late": 0,
+      "blue_sign": 6,
+      "blue_stopped": 4,
+      "blue_stable": 1,
+      "blue_ended": 7,
+      "frames": 6060,
+      "expected_hold": 5,
+      "expected_cast": 24,
+      "expected_cancel": 3
+    },
+    "by_skill": {
+      "other": {
+        "n": 8,
+        "lock_targets": 0,
+        "expected_control": 8,
+        "unwanted": 0,
+        "wrong_skill": 0,
+        "missed": 0,
+        "incomplete": 0,
+        "correct_lock": 0,
+        "wrong_lock": 0,
+        "wrong_cast": 0,
+        "duplicate": 0,
+        "held": 0,
+        "active_cancel": 0,
+        "protected_cancel": 0,
+        "timely": 0,
+        "early": 0,
+        "late": 0,
+        "blue_sign": 0,
+        "blue_stopped": 0,
+        "blue_stable": 0,
+        "blue_ended": 0
+      },
+      "blue": {
+        "n": 8,
+        "lock_targets": 8,
+        "expected_hold": 1,
+        "unwanted": 0,
+        "wrong_skill": 0,
+        "missed": 0,
+        "incomplete": 0,
+        "correct_lock": 8,
+        "wrong_lock": 0,
+        "wrong_cast": 0,
+        "duplicate": 0,
+        "held": 1,
+        "active_cancel": 0,
+        "protected_cancel": 0,
+        "timely": 7,
+        "early": 0,
+        "late": 0,
+        "blue_sign": 6,
+        "blue_stopped": 4,
+        "blue_stable": 1,
+        "blue_ended": 7,
+        "expected_cast": 7
+      },
+      "red": {
+        "n": 8,
+        "lock_targets": 8,
+        "expected_cast": 6,
+        "unwanted": 0,
+        "wrong_skill": 0,
+        "missed": 0,
+        "incomplete": 0,
+        "correct_lock": 8,
+        "wrong_lock": 0,
+        "wrong_cast": 0,
+        "duplicate": 0,
+        "held": 2,
+        "active_cancel": 0,
+        "protected_cancel": 0,
+        "timely": 6,
+        "early": 0,
+        "late": 0,
+        "blue_sign": 0,
+        "blue_stopped": 0,
+        "blue_stable": 0,
+        "blue_ended": 0,
+        "expected_hold": 2
+      },
+      "purple": {
+        "n": 8,
+        "lock_targets": 8,
+        "expected_hold": 2,
+        "unwanted": 0,
+        "wrong_skill": 0,
+        "missed": 0,
+        "incomplete": 0,
+        "correct_lock": 8,
+        "wrong_lock": 0,
+        "wrong_cast": 0,
+        "duplicate": 0,
+        "held": 2,
+        "active_cancel": 0,
+        "protected_cancel": 0,
+        "timely": 6,
+        "early": 0,
+        "late": 0,
+        "blue_sign": 0,
+        "blue_stopped": 0,
+        "blue_stable": 0,
+        "blue_ended": 0,
+        "expected_cast": 6
+      },
+      "void": {
+        "n": 8,
+        "lock_targets": 8,
+        "expected_cast": 5,
+        "unwanted": 0,
+        "wrong_skill": 0,
+        "missed": 1,
+        "incomplete": 0,
+        "correct_lock": 7,
+        "wrong_lock": 0,
+        "wrong_cast": 0,
+        "duplicate": 0,
+        "held": 0,
+        "active_cancel": 3,
+        "protected_cancel": 0,
+        "timely": 4,
+        "early": 0,
+        "late": 0,
+        "blue_sign": 0,
+        "blue_stopped": 0,
+        "blue_stable": 0,
+        "blue_ended": 0,
+        "expected_cancel": 3
+      }
+    },
+    "timings": {
+      "detect_ms": {
+        "n": 6060,
+        "p50": 8.42693803133443,
+        "p95": 8.90855694306083
+      },
+      "decision_ms": {
+        "n": 6060,
+        "p50": 76.83979149999999,
+        "p95": 80.0209729
+      },
+      "interval_ms": {
+        "n": 6020,
+        "p50": 33.338999999999785,
+        "p95": 33.344000000000015
+      },
+      "lock_frame_ms": {
+        "n": 31,
+        "p50": 284.866,
+        "p95": 341.19550000000004
+      },
+      "lock_result_ms": {
+        "n": 31,
+        "p50": 363.750416,
+        "p95": 417.27954150000005
+      },
+      "cast_frame_decision_ms": {
+        "n": 23,
+        "p50": 75.783292,
+        "p95": 79.5164538
+      },
+      "red_response_ms": {
+        "n": 6,
+        "p50": 806.9115000000002,
+        "p95": 1408.3145000000002
+      },
+      "red_confirmation_ms": {
+        "n": 6,
+        "p50": 100.00950000000009,
+        "p95": 100.01199999999993
+      },
+      "purple_response_ms": {
+        "n": 6,
+        "p50": 690.0004999999999,
+        "p95": 963.7512499999999
+      },
+      "purple_confirmation_ms": {
+        "n": 6,
+        "p50": 66.67000000000002,
+        "p95": 66.68325000000007
+      },
+      "void_response_ms": {
+        "n": 4,
+        "p50": 1500.1684999999998,
+        "p95": 1500.1786499999998
+      },
+      "blue_response_ms": {
+        "n": 7,
+        "p50": 557.2779999999999,
+        "p95": 581.0987
+      }
+    }
+  },
+  "historical_replay_only": {
+    "events": {
+      "rule": {
+        "correct_lock": 31,
+        "wrong_lock": 0,
+        "timely": 23,
+        "wrong_cast": 0,
+        "early": 0,
+        "late": 0,
+        "duplicate": 0,
+        "held": 5,
+        "active_cancel": 3,
+        "protected_cancel": 0,
+        "blue_sign": 6,
+        "blue_stable": 1,
+        "blue_ended": 7,
+        "blue_stopped": 4,
+        "incomplete": 0,
+        "wrong_skill": 0,
+        "unwanted": 0,
+        "shared_locks": 31,
+        "delayed": 0,
+        "max_delay_ms": 0.0,
+        "skills": {
+          "purple": {
+            "n": 8,
+            "locked": 8,
+            "expected": 6,
+            "timely": 6
+          },
+          "red": {
+            "n": 8,
+            "locked": 8,
+            "expected": 6,
+            "timely": 6
+          },
+          "blue": {
+            "n": 8,
+            "locked": 8,
+            "expected": 7,
+            "timely": 7
+          },
+          "void": {
+            "n": 8,
+            "locked": 7,
+            "expected": 5,
+            "timely": 4
+          },
+          "other": {
+            "n": 8,
+            "locked": 0,
+            "expected": 0,
+            "timely": 0
+          }
+        }
+      },
+      "svm": {
+        "correct_lock": 31,
+        "wrong_lock": 0,
+        "timely": 23,
+        "wrong_cast": 0,
+        "early": 0,
+        "late": 0,
+        "duplicate": 0,
+        "held": 5,
+        "active_cancel": 3,
+        "protected_cancel": 0,
+        "blue_sign": 6,
+        "blue_stable": 1,
+        "blue_ended": 7,
+        "blue_stopped": 4,
+        "incomplete": 0,
+        "wrong_skill": 0,
+        "unwanted": 0,
+        "shared_locks": 31,
+        "delayed": 1,
+        "max_delay_ms": 600.071,
+        "skills": {
+          "purple": {
+            "n": 8,
+            "locked": 8,
+            "expected": 6,
+            "timely": 6
+          },
+          "red": {
+            "n": 8,
+            "locked": 8,
+            "expected": 6,
+            "timely": 6
+          },
+          "blue": {
+            "n": 8,
+            "locked": 8,
+            "expected": 7,
+            "timely": 7
+          },
+          "void": {
+            "n": 8,
+            "locked": 7,
+            "expected": 5,
+            "timely": 4
+          },
+          "other": {
+            "n": 8,
+            "locked": 0,
+            "expected": 0,
+            "timely": 0
+          }
+        }
+      }
+    },
+    "changed_trials": [
+      38
+    ],
+    "signature": "8783abec6f29657dfa2e55e6f433d1ccac09c46689020bc80c2ad0aceddcf5ff"
+  },
+  "game_replay": {
+    "source": "训练关键点驱动，非真人实测",
+    "runs": [
+      {
+        "requests": 7,
+        "model_ms": {
+          "n": 37,
+          "p50": 0.821,
+          "p95": 1.349
+        },
+        "events": [
+          {
+            "n": 1,
+            "label": null,
+            "cast": null,
+            "outcome": "本轮结束",
+            "source_confirmed": null
+          },
+          {
+            "n": 2,
+            "label": "red",
+            "cast": "red",
+            "outcome": "赫 · 已发送",
+            "source_confirmed": null
+          },
+          {
+            "n": 3,
+            "label": "purple",
+            "cast": "purple",
+            "outcome": "茈 · 已发送",
+            "source_confirmed": null
+          },
+          {
+            "n": 4,
+            "label": "blue",
+            "cast": "blue",
+            "outcome": "苍 · 已收招",
+            "source_confirmed": null
+          },
+          {
+            "n": 5,
+            "label": "void",
+            "cast": null,
+            "outcome": "已取消",
+            "source_confirmed": null
+          },
+          {
+            "n": 6,
+            "label": "void",
+            "cast": "void",
+            "outcome": "无量空处 · 已发送",
+            "source_confirmed": null
+          },
+          {
+            "n": 7,
+            "label": "red",
+            "cast": "red",
+            "outcome": "赫 · 已发送",
+            "source_confirmed": null
+          }
+        ],
+        "verified_by_scenario": true
+      },
+      {
+        "requests": 4,
+        "model_ms": {
+          "n": 24,
+          "p50": 0.522,
+          "p95": 0.667
+        },
+        "events": [
+          {
+            "n": 1,
+            "label": "red",
+            "cast": "red",
+            "outcome": "赫 · 已发送",
+            "source_confirmed": true
+          },
+          {
+            "n": 2,
+            "label": "blue",
+            "cast": "blue",
+            "outcome": "苍 · 已收招",
+            "source_confirmed": true
+          },
+          {
+            "n": 3,
+            "label": "void",
+            "cast": "void",
+            "outcome": "无量空处 · 已发送",
+            "source_confirmed": true
+          },
+          {
+            "n": 4,
+            "label": "purple",
+            "cast": "purple",
+            "outcome": "茈 · 已发送",
+            "source_confirmed": true
+          }
+        ],
+        "verified_by_scenario": true
+      }
+    ]
+  }
+}

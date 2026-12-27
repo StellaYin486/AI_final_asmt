@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../FocusProbe/PracticeBridge.cs" Link="PracticeBridge.cs" />
+    <Compile Include="../../FocusProbe/PracticeTrial.cs" Link="PracticeTrial.cs" />
+    <Compile Include="../../FocusProbe/StrikeRules.cs" Link="StrikeRules.cs" />
+    <Compile Include="../../FocusProbe/PurpleFlight.cs" Link="PurpleFlight.cs" />
+    <Compile Include="../../FocusProbe/BlueMotion.cs" Link="BlueMotion.cs" />
+    <Compile Include="../../FocusProbe/BlueControl.cs" Link="BlueControl.cs" />
+    <Compile Include="../../FocusProbe/DomainField.cs" Link="DomainField.cs" />
+    <Compile Include="../../FocusProbe/GuardRules.cs" Link="GuardRules.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,1 @@
+Isolated training-world opponents for Focus Probe. No natural spawns, drops, world progress, new tiles or recipes.

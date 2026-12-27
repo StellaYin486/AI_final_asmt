@@ -1,0 +1,120 @@
+#!/bin/bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+export TMLHome="${TMLHome:-$HOME/Library/Application Support/Steam/steamapps/common/tModLoader}"
+if [[ -x "$root/.tools/dotnet/dotnet" ]]; then
+    export DOTNET_ROOT="$root/.tools/dotnet"
+    export PATH="$DOTNET_ROOT:$PATH"
+elif [[ -n "${DOTNET_ROOT:-}" && -x "$DOTNET_ROOT/dotnet" ]]; then
+    export PATH="$DOTNET_ROOT:$PATH"
+fi
+export DOTNET_CLI_HOME="$root/work/dotnet-home" NUGET_PACKAGES="$root/work/nuget"
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_GENERATE_ASPNET_CERTIFICATE=false
+export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+export DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=true
+native="$TMLHome/Libraries/Native/OSX"
+# FNA resolves dylibs by unversioned names when packing PNG assets. Local links
+# avoid modifying the Steam installation or relying on system-wide variables.
+localnative="$root/work/tml-native"
+mkdir -p "$localnative"
+for lib in FNA3D FAudio; do
+    if [[ -f "$native/lib$lib.0.dylib" ]]; then
+        ln -sfn "$native/lib$lib.0.dylib" "$localnative/lib$lib.dylib"
+    fi
+done
+export DYLD_LIBRARY_PATH="$localnative:$native"
+export VK_ICD_FILENAMES="$native/MoltenVK_icd.json"
+if ! command -v dotnet >/dev/null; then
+    echo "需要 .NET 8 SDK。请使用项目内 .tools/dotnet 或 PATH 中的 dotnet。" >&2
+    exit 1
+fi
+if [[ "${1:-build}" != *-check && "${1:-build}" != info && ! -f "$TMLHome/tMLMod.targets" ]]; then
+    echo "未找到 tModLoader。请按 README 检查 TMLHome。" >&2
+    exit 1
+fi
+build_focus() {
+    mkdir -p "$root/work/tml-build/Mods"
+    # An intermediate /bin/sh from MSBuild drops DYLD_LIBRARY_PATH on macOS.
+    # Compile, then invoke the same tML packager directly in its game directory.
+    dotnet build FocusProbe/FocusProbe.csproj -c Release --nologo -p:UseSharedCompilation=false -p:BuildMod=false
+    (cd "$TMLHome"
+     ./dotnet/dotnet tModLoader.dll -server -build "$root/FocusProbe" \
+        -eac "$root/FocusProbe/bin/Release/net8.0/FocusProbe.dll" -unsafe false \
+        -tmlsavedirectory "$root/work/tml-build")
+    test -s "$root/work/tml-build/Mods/FocusProbe.tmod"
+}
+case "${1:-build}" in
+  build) build_focus ;;
+  duel-check)
+    dotnet run --project tests/Duel/Duel.csproj -c Release -p:UseSharedCompilation=false ;;
+  melee-check)
+    dotnet run --project tests/MeleeSequence/MeleeSequence.csproj -c Release -p:UseSharedCompilation=false ;;
+  install)
+    build_focus
+    "$root/.venv/bin/python" tools/install_focus.py ;;
+  red-check|purple-check|blue-check|void-check)
+    .venv/bin/python -B -m unittest tests.test_red_replay tests.test_blue_replay tests.test_void_replay
+    dotnet run --project tests/RedTrial/RedTrial.csproj -c Release -p:UseSharedCompilation=false ;;
+  test|link-test|live-test|red-test|red-range|purple-test|purple-range|blue-test|blue-range|void-test|void-range|ink-test|ink-range|guard-test|guard-range|melee-test|melee-range|gesture-range|gesture-test)
+    export FOCUS_TEST_KIND="$1"
+    if [[ "$1" == gesture-* ]]; then
+        umask 077
+        unset FOCUS_MELEE_HINTS
+        if pgrep -f '(^|[ /])tModLoader[.]dll( |$)' >/dev/null; then
+            echo "已有 tModLoader 正在运行，请先退出再启动独立练习场。" >&2
+            exit 1
+        fi
+    fi
+    if [[ "$1" == gesture-range ]]; then
+        if [[ ! -x .venv/bin/python || ! -s models/hand_landmarker.task ]]; then
+            echo "未找到本地识别环境或手部模型。请检查 AI_final_asmt 的 .venv 和 models 文件夹。" >&2
+            exit 1
+        fi
+        if ! pgrep -x steam_osx >/dev/null; then
+            echo "正在启动 Steam。请确保已登录购买泰拉瑞亚的账号。"
+            open -g -a Steam --args -silent
+            for _ in {1..24}; do
+                if pgrep -x steam_osx >/dev/null; then break; fi
+                sleep 1
+            done
+            if ! pgrep -x steam_osx >/dev/null; then
+                echo "Steam 还未启动完成。登录后再双击启动器。" >&2
+                exit 1
+            fi
+        fi
+    fi
+    build_focus
+    qa="$(mktemp -d "$root/work/FocusQA.XXXXXXXX")"
+    echo "Local test only: $qa"
+    mkdir -p "$qa/Mods"
+    cp "$root/work/tml-build/Mods/FocusProbe.tmod" "$qa/Mods/"
+    cp "$root/tests/profile.json" "$qa/config.json"
+    printf '%s\n' '["FocusProbe","FocusBench"]' > "$qa/Mods/enabled.json"
+    touch "$qa/focus-test.profile"
+    export DOTNET_ROLL_FORWARD=Disable FOCUS_QA_ROOT="$qa"
+    cd "$TMLHome"
+    if [[ "$FOCUS_TEST_KIND" == gesture-* ]]; then
+        printf '%s\n' '["FocusProbe","FocusBench","RoofDuel"]' > "$qa/Mods/enabled.json"
+        ./dotnet/dotnet tModLoader.dll -server -tmlsavedirectory "$qa" -build "$root/RoofDuel"
+    fi
+    ./dotnet/dotnet tModLoader.dll -server -tmlsavedirectory "$qa" -build "$root/tests/FocusBench"
+    if [[ "$FOCUS_TEST_KIND" == gesture-* ]]; then
+        cd "$root"
+        .venv/bin/python -Bu -X utf8 -m tests.check_gestures
+    elif [[ "$FOCUS_TEST_KIND" == red-* || "$FOCUS_TEST_KIND" == purple-* || "$FOCUS_TEST_KIND" == blue-* || "$FOCUS_TEST_KIND" == void-* || "$FOCUS_TEST_KIND" == ink-* || "$FOCUS_TEST_KIND" == guard-* || "$FOCUS_TEST_KIND" == melee-* ]]; then
+        cd "$root"
+        .venv/bin/python -Bu -X utf8 -m tests.check_red "${@:2}"
+    elif [ "$FOCUS_TEST_KIND" = test ]; then
+        ./dotnet/dotnet tModLoader.dll -tmlsavedirectory "$qa" -nosteamworkshop > "$qa/console.log" 2>&1
+        "$root/.venv/bin/python" "$root/tests/check_focus.py" "$qa/probe.log"
+    else
+        cd "$root"
+        .venv/bin/python -Bu -m tests.check_link
+    fi ;;
+  editor)
+    unset DYLD_LIBRARY_PATH VK_ICD_FILENAMES
+    exec "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" --user-data-dir "$root/work/vscode" --extensions-dir "$root/.tools/vscode-extensions" "$root/FocusProbe" ;;
+  info) dotnet --info ;;
+  *) echo "Use tools/focus [build|install|test|link-test|live-test|red-check|red-test|red-range|purple-check|purple-test|purple-range|blue-check|blue-test|blue-range|void-check|void-test|void-range|ink-test|ink-range|guard-test|guard-range|duel-check|melee-check|melee-test|melee-range|gesture-range|gesture-test|editor|info] [--replay]" >&2; exit 2 ;;
+esac

@@ -1,0 +1,93 @@
+Mods: {
+	FocusProbe: {
+		Keybinds: {
+			ChangeAttack.DisplayName: 练习场切换近战与远程
+			ToggleFocus.DisplayName: 开始手势识别
+		}
+
+		LiveCommand: 切换四术式实时手势练习（单人）
+		LiveOn: 四术式实时手势练习已开启
+		LiveOff: 已退出实时手势练习
+		LiveError: 实时识别连接已中断，请检查本机手势程序
+		LiveWaiting: 等待手势
+		LiveReady: 可以结印
+		LiveEffect: 术式生效中
+		MeleeUnbound: 请绑定切换键
+		MeleeInk: 远程 · 左键连射
+		MeleeRelease: 蓝球蓄力 · 松开左键
+		MeleeReleased: 已松开 · 等蓝球爆炸
+		MeleeLetGo: 快松开左键 · 继续按住会接普攻
+		MeleeWait: 收势 · 等蓝光再点
+		MeleeClick: 单击
+		MeleeHeld: 长按续招 · 下次蓝球出现时松开
+		MeleeEarly: 点击过早 · 等蓝光再按
+		MeleeExpired: 错过蓝光 · 重新打四段
+		MeleeNow: 蓝光 · 立即单击
+		MeleeChase: 黑闪 · 追击
+		MeleeFinish: 第四击 · 空中终结
+		MeleeImpact: 黑闪命中
+		MeleeMiss: 落空 · 连击结束
+		MeleeDone: 四连黑闪完成
+		MeleeStart: 近战 · 朝向靶子按住左键
+		MeleeSwap: 切换远近
+		VoidCommand: 切换无量空处练习场（单人）
+		VoidOn: 无量空处练习场已开启 · 结印回放，零伤害
+		VoidOff: 已退出无量空处练习场，恢复举手测试
+		VoidError: 请检查无量空处回放服务的本机连接
+		VoidWaiting: 无量空处 · 等待结印
+		VoidCharge: 无量空处 · 保持结印
+		VoidFire: 领域展开
+		VoidReady: 无量空处 · 回放练习场
+		VoidRefill: 无量空处 · 能量恢复中
+		VoidOpen: 无量空处 · 领域展开
+		VoidClosing: 无量空处 · 领域消散
+		BlueCommand: 切换苍练习场（单人）
+		BlueOn: 苍练习场已开启 · 回放转腕，零伤害
+		BlueOff: 已退出苍练习场，恢复举手测试
+		BlueError: 请检查苍回放服务的本机连接
+		BlueWaiting: 苍 · 等待握拳
+		BlueCharge: 苍 · 握拳聚光
+		BlueFire: 苍 · 张掌成球
+		BlueReady: 苍 · 回放练习场
+		BlueRefill: 苍 · 能量恢复中
+		BlueStill: 苍 · 原地吸引
+		BlueLeft: 苍 · 向左
+		BlueRight: 苍 · 向右
+		BlueLost: 苍 · 暂停移动
+		PurpleCommand: 切换茈练习场（单人）
+		PurpleOn: 茈练习场已开启 · 回放与模拟，零伤害
+		PurpleOff: 已退出茈练习场，恢复举手测试
+		PurpleError: 请检查茈回放服务的本机连接
+		PurpleWaiting: 茈 · 等待起手
+		PurpleCharge: 茈 · 融合
+		PurpleFire: 茈 · 发射
+		PurpleReady: 茈 · 回放练习场
+		PurpleRefill: 茈 · 能量恢复中
+		PurpleHover: 茈 · 融合完成
+		PurpleFull: 茈 · 满蓄释放
+		PurpleEarly: 茈 · 提前释放
+		PracticeCommand: 切换赫练习场（单人）
+		PracticeOn: 赫练习场已开启 · 仅回放，零伤害
+		PracticeOff: 已退出赫练习场，恢复举手测试
+		PracticeError: 请先启动赫回放服务，或检查本机连接
+		PracticeWaiting: 赫 · 等待回放
+		PracticeCharge: 赫 · 蓄力
+		PracticeFire: 赫 · 发射
+		PracticeReady: 赫 · 回放练习场
+		PracticeRefill: 赫 · 能量恢复中
+		InkReady: 墨弹 · 按住左键连射
+		InkWait: 等待手势 · 离线模拟
+		GuardReady: 无下限 · 左键普攻　G 结印回放
+		GuardFollow: 穿透 · 正在跟踪
+		GuardDodge: 落点已定 · A / D 离开双线
+		GuardHeld: 预警已冻结
+		GuardHurt: 穿透命中
+		GuardBreak: 穿透命中 · 结印中断
+		GuardMiss: 已避开
+		Connecting: 正在连接…
+		Ready: 请举手并短暂停留
+		Offline: 识别程序未连接
+		HandSeen: 已检测到手
+		Disconnected: 识别已中断
+	}
+}

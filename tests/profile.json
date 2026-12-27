@@ -1,0 +1,9 @@
+{
+ "LastLaunchedVersion":279, "LastLaunchedTModLoaderVersion":"2026.10.3.1",
+ "Language":"en-US", "Fullscreen":false, "WindowMaximized":false,
+ "DisplayWidth":1080, "DisplayHeight":720, "FrameSkipMode":2,
+ "MapEnabled":false, "AutoPause":false, "CloudSavingDefault":false,
+ "VolumeMusic":0.0, "VolumeAmbient":0.0, "VolumeSound":0.0,
+ "ShowNewUpdatedModsInfo":false, "ShowModMenuNotifications":false,
+ "SeenFirstLaunchModderWelcomeMessage":true, "BetaUpgradeWelcomed144":true
+}

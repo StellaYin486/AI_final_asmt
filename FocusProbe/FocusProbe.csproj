@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TMLHome Condition="'$(TMLHome)' == ''">$(HOME)/Library/Application Support/Steam/steamapps/common/tModLoader</TMLHome>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+    <ExtraBuildModFlags>-tmlsavedirectory &quot;$(MSBuildProjectDirectory)/../work/tml-build&quot;</ExtraBuildModFlags>
+  </PropertyGroup>
+  <Import Project="$(TMLHome)/tMLMod.targets" />
+</Project>

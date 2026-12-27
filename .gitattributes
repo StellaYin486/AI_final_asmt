@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.joblib binary
+*.json -text
+*.html -text
+*.py -text
+*.m -text
+*.hjson -text
+*.cs -text
+*.csproj -text

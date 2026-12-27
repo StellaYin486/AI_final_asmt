@@ -1,0 +1,5 @@
+displayName = Focus Probe - isolated test harness
+author = AI Final Project
+version = 0.1.0
+side = Client
+modReferences = FocusProbe
