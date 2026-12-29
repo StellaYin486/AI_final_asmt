@@ -7,7 +7,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from ai_backend.gesture_link import NAMES
-from .session import TRIALS
+from .cues import Cues
+
+_cues = Cues()
 
 LABEL = dict(NAMES, other="其他")
 MINT, PAPER, MUTED, HONEY = "#6EF2CF","#F5F9FF","#B3C4D9","#FFD28A"
@@ -68,20 +70,12 @@ def strip(state, raw, cost, title, instruction, index, active, filming):
         put(d,135,110,title,24,PAPER,True,limit=380)
         if filming:
             put(d,620,110,"游戏录制",19,HONEY,False,limit=104,right=True)
-        put(d,18,145,instruction,24,PAPER,limit=606)
+        put(d,18,145,instruction,27,HONEY if active else PAPER,True,limit=606)
     return cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
 
 
 def render(frame, link, mode):
-    title, instruction, index = "", "", ""
-    if mode in ("guide","film"):
-        n = link.rounds if link.current else link.rounds+1
-        if 1 <= n <= len(TRIALS):
-            item = TRIALS[n-1]
-            title, instruction = item.title, item.instruction
-            index = f"{n:02} / {len(TRIALS)}"
-        else:
-            title, instruction, index = "自由体验", "按 K 挑战，或退出客户端结束联测", "完成"
+    title, instruction, index = _cues.message(link, mode)
     tray = strip(*info(link),title,instruction,index,link.current is not None,mode=="film")
     if frame.shape[1] != 640:
         tray = cv2.resize(tray,(frame.shape[1],round(frame.shape[1]*tray.shape[0]/640)))

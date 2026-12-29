@@ -1,0 +1,386 @@
+{
+  "task": "同一人在同一台 Mac 上两次按相同顺序完成十项联测。只取各次前十个请求。额外自由操作及 Boss 战不纳入。",
+  "model": "svm-v1",
+  "rule": "joint-3",
+  "protocol": "FOCUS/2",
+  "scope": "重复练习的流程验收。第二次增加分步操作提示，未修改分类器、识别阈值与评分条件。未随机化，练习效应与提示效应无法分离。",
+  "meaning": {
+    "release_correct_class": "七个应释放请求中按目标类别实际释放的次数。茈的大小和苍的后续动作另计。",
+    "false_release": "三个对照请求中非预期释放的次数。包含空手、主动松印和摊掌。",
+    "confirmed": "游戏状态与识别消息相符，含明确没有新增施放的请求。不能视作该题完成。",
+    "strict": "通过既定动作和游戏状态两项核对。要求空手全程无人手、主动松印原因正确、茈区分蓄力、苍满足跟踪与回正条件。",
+    "age": "采集到本地判定的帧时间差，含跟踪判定时间。",
+    "media": "MediaPipe 检测调用耗时。",
+    "model": "特征和 SVM 计算耗时，只含实际进行分类的窗口。",
+    "ready_to_lock": "服务端 READY 至锁定，含人的动作和稳定等待。",
+    "cast_to_game_log": "发送 CAST 至游戏施放计数发生变化的日志时间差。受时钟对齐、记录粒度和线程调度影响，不表示显示器端到端延迟。"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "display": "初次提示",
+      "totals": {
+        "requested": 10,
+        "confirmed": 10,
+        "release_target": 7,
+        "release_correct_class": 5,
+        "no_cast_target": 3,
+        "false_release": 0,
+        "strict": 4,
+        "wrong_skill": 0
+      },
+      "timings_ms": {
+        "model": {
+          "n": 400,
+          "p50": 0.519,
+          "p95": 0.738
+        },
+        "media": {
+          "n": 1419,
+          "p50": 8.9,
+          "p95": 10.578
+        },
+        "age": {
+          "n": 1419,
+          "p50": 78.291,
+          "p95": 84.823
+        },
+        "cast_to_game_log": {
+          "n": 5,
+          "p50": 13.013,
+          "p95": 20.577
+        },
+        "ready_to_lock": {
+          "n": 7,
+          "p50": 1008,
+          "p95": 2750.3
+        }
+      },
+      "trials": [
+        {
+          "n": 1,
+          "title": "空手",
+          "expected": null,
+          "label": null,
+          "cast": null,
+          "charge_ms": null,
+          "recognition_ok": false,
+          "source_confirmed": true,
+          "frames": 117,
+          "onehand": 73,
+          "lock_ms": null,
+          "game_log_delta_ms": null
+        },
+        {
+          "n": 2,
+          "title": "左手  ·  赫",
+          "expected": "red",
+          "label": "red",
+          "cast": "red",
+          "charge_ms": 2166,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 89,
+          "onehand": 89,
+          "lock_ms": 777,
+          "game_log_delta_ms": 8.162
+        },
+        {
+          "n": 3,
+          "title": "左手  ·  满蓄茈",
+          "expected": "purple",
+          "label": "purple",
+          "cast": "purple",
+          "charge_ms": 3333,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 129,
+          "onehand": 113,
+          "lock_ms": 962,
+          "game_log_delta_ms": 21.154
+        },
+        {
+          "n": 4,
+          "title": "右手  ·  苍",
+          "expected": "blue",
+          "label": "blue",
+          "cast": "blue",
+          "charge_ms": 1733,
+          "recognition_ok": false,
+          "source_confirmed": true,
+          "frames": 497,
+          "onehand": 458,
+          "lock_ms": 3008,
+          "game_log_delta_ms": 18.271
+        },
+        {
+          "n": 5,
+          "title": "右手  ·  无量空处",
+          "expected": "void",
+          "label": null,
+          "cast": null,
+          "charge_ms": null,
+          "recognition_ok": false,
+          "source_confirmed": true,
+          "frames": 117,
+          "onehand": 46,
+          "lock_ms": null,
+          "game_log_delta_ms": null
+        },
+        {
+          "n": 6,
+          "title": "右手  ·  主动取消",
+          "expected": null,
+          "label": "void",
+          "cast": null,
+          "charge_ms": null,
+          "recognition_ok": false,
+          "source_confirmed": true,
+          "frames": 43,
+          "onehand": 25,
+          "lock_ms": 1008,
+          "game_log_delta_ms": null
+        },
+        {
+          "n": 7,
+          "title": "左手  ·  速发茈",
+          "expected": "purple",
+          "label": "purple",
+          "cast": "purple",
+          "charge_ms": 1233,
+          "recognition_ok": false,
+          "source_confirmed": true,
+          "frames": 61,
+          "onehand": 52,
+          "lock_ms": 797,
+          "game_log_delta_ms": 2.176
+        },
+        {
+          "n": 8,
+          "title": "右手  ·  对照",
+          "expected": null,
+          "label": null,
+          "cast": null,
+          "charge_ms": null,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 118,
+          "onehand": 118,
+          "lock_ms": null,
+          "game_log_delta_ms": null
+        },
+        {
+          "n": 9,
+          "title": "右手  ·  苍",
+          "expected": "blue",
+          "label": "blue",
+          "cast": "blue",
+          "charge_ms": 1200,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 152,
+          "onehand": 128,
+          "lock_ms": 2149,
+          "game_log_delta_ms": 13.013
+        },
+        {
+          "n": 10,
+          "title": "右手  ·  无量空处",
+          "expected": "void",
+          "label": "void",
+          "cast": null,
+          "charge_ms": null,
+          "recognition_ok": false,
+          "source_confirmed": true,
+          "frames": 96,
+          "onehand": 94,
+          "lock_ms": 1906,
+          "game_log_delta_ms": null
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "display": "分步提示",
+      "totals": {
+        "requested": 10,
+        "confirmed": 10,
+        "release_target": 7,
+        "release_correct_class": 7,
+        "no_cast_target": 3,
+        "false_release": 0,
+        "strict": 8,
+        "wrong_skill": 0
+      },
+      "timings_ms": {
+        "model": {
+          "n": 209,
+          "p50": 0.587,
+          "p95": 0.731
+        },
+        "media": {
+          "n": 1160,
+          "p50": 9.401,
+          "p95": 11.199
+        },
+        "age": {
+          "n": 1160,
+          "p50": 78.549,
+          "p95": 88.593
+        },
+        "cast_to_game_log": {
+          "n": 7,
+          "p50": 7.399,
+          "p95": 17.041
+        },
+        "ready_to_lock": {
+          "n": 8,
+          "p50": 1025.5,
+          "p95": 1947.9
+        }
+      },
+      "trials": [
+        {
+          "n": 1,
+          "title": "空手",
+          "expected": null,
+          "label": null,
+          "cast": null,
+          "charge_ms": null,
+          "recognition_ok": false,
+          "source_confirmed": true,
+          "frames": 117,
+          "onehand": 5,
+          "lock_ms": null,
+          "game_log_delta_ms": null
+        },
+        {
+          "n": 2,
+          "title": "左手  ·  赫",
+          "expected": "red",
+          "label": "red",
+          "cast": "red",
+          "charge_ms": 2166,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 93,
+          "onehand": 77,
+          "lock_ms": 877,
+          "game_log_delta_ms": 4.097
+        },
+        {
+          "n": 3,
+          "title": "左手  ·  满蓄茈",
+          "expected": "purple",
+          "label": "purple",
+          "cast": "purple",
+          "charge_ms": 3367,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 127,
+          "onehand": 114,
+          "lock_ms": 874,
+          "game_log_delta_ms": 5.717
+        },
+        {
+          "n": 4,
+          "title": "右手  ·  苍",
+          "expected": "blue",
+          "label": "blue",
+          "cast": "blue",
+          "charge_ms": 1500,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 315,
+          "onehand": 278,
+          "lock_ms": 1840,
+          "game_log_delta_ms": 16.213
+        },
+        {
+          "n": 5,
+          "title": "右手  ·  无量空处",
+          "expected": "void",
+          "label": "void",
+          "cast": "void",
+          "charge_ms": 1500,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 78,
+          "onehand": 66,
+          "lock_ms": 1175,
+          "game_log_delta_ms": 9.297
+        },
+        {
+          "n": 6,
+          "title": "右手  ·  主动取消",
+          "expected": null,
+          "label": "void",
+          "cast": null,
+          "charge_ms": null,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 80,
+          "onehand": 32,
+          "lock_ms": 2006,
+          "game_log_delta_ms": null
+        },
+        {
+          "n": 7,
+          "title": "左手  ·  速发茈",
+          "expected": "purple",
+          "label": "purple",
+          "cast": "purple",
+          "charge_ms": 766,
+          "recognition_ok": false,
+          "source_confirmed": true,
+          "frames": 34,
+          "onehand": 34,
+          "lock_ms": 372,
+          "game_log_delta_ms": 7.399
+        },
+        {
+          "n": 8,
+          "title": "右手  ·  对照",
+          "expected": null,
+          "label": null,
+          "cast": null,
+          "charge_ms": null,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 117,
+          "onehand": 117,
+          "lock_ms": null,
+          "game_log_delta_ms": null
+        },
+        {
+          "n": 9,
+          "title": "右手  ·  苍",
+          "expected": "blue",
+          "label": "blue",
+          "cast": "blue",
+          "charge_ms": 1133,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 121,
+          "onehand": 121,
+          "lock_ms": 340,
+          "game_log_delta_ms": 3.346
+        },
+        {
+          "n": 10,
+          "title": "右手  ·  无量空处",
+          "expected": "void",
+          "label": "void",
+          "cast": "void",
+          "charge_ms": 1500,
+          "recognition_ok": true,
+          "source_confirmed": true,
+          "frames": 78,
+          "onehand": 78,
+          "lock_ms": 1174,
+          "game_log_delta_ms": 17.396
+        }
+      ]
+    }
+  ]
+}

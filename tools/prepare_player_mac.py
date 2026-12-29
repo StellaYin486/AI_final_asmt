@@ -118,7 +118,7 @@ def prepare_files(sdk, install_sdk, archive):
             run("/usr/bin/tar", "-xzf", package, "-C", stage)
             need((stage / "dotnet").is_file() and not sdk.exists(), "SDK 解压或目标目录异常")
             stage.rename(sdk)
-    for item in (FOCUS, PLAY, ROOT / "宿傩挑战.command", ROOT / "课程联测.command"):
+    for item in (FOCUS, PLAY, ROOT / "宿傩挑战.command", ROOT / "课程联测.command", ROOT / "课程拍摄.command"):
         if not os.access(local(item), os.X_OK):
             item.chmod(item.stat().st_mode | 0o100)
 
