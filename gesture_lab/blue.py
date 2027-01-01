@@ -20,6 +20,9 @@ FACE_START, FACE_HOLD, FIST_FACE = .70, .55, .55
 EPS = 1e-6
 HOLD_S, OPEN_S, CLOSE_S = .22, .10, .13
 MAX_GAP_S, LOST_S = .10, .30
+# Automatic mode only, after a confirmed fist and before steering. An
+# occluded palm must return close to the old wrist and prove opening anew.
+OPEN_GAP_S = .18
 START_DEG, STOP_DEG, FULL_DEG = 10., 6., 35.
 
 
@@ -93,7 +96,7 @@ class Tracker:
     max_tilt = 80.
 
     def __init__(self, width, height, *, invert_x=False, mirrored=True, right_tag=RIGHT_TAG,
-                 fist_tag=None):
+                 fist_tag=None, recover_open=False):
         if right_tag not in ("Left", "Right") or fist_tag not in (None, "Left", "Right"):
             raise ValueError("Expected a calibrated Left or Right label")
         self.right_tag = right_tag
@@ -105,6 +108,9 @@ class Tracker:
         self.state = "idle"
         self.tracked = False
         self.end_reason = None
+        self.recover_open = recover_open
+        self.release_reset = None
+        self.release_max_gap_ms = self.release_bridges = 0
         self._closing = None
         self._wrist_path = deque(maxlen=40)
         self.center = None
@@ -148,6 +154,33 @@ class Tracker:
         self.state, self._start, self._armed_at = "idle", None, None
         self._angles.clear()
         self._sides.clear()
+
+    def _release_gap(self, row, t, current, prev, jump):
+        """A short gap may preserve the lock, never the open-hand proof."""
+        dt = t - self._last_good
+        self.release_max_gap_ms = max(self.release_max_gap_ms, round(dt * 1000))
+        if row["count"] > 1 or row.get("raw_count", 0) > 1:
+            return "multiple"
+        if jump:
+            return "jump"
+        if dt > OPEN_GAP_S + EPS:
+            return "track_gap"
+        if dt <= MAX_GAP_S + EPS:
+            return None
+        # Do not carry angles across missing frames. After the gap we still
+        # need a fresh stable open palm and a fresh majority hand-side vote.
+        self._angles.clear()
+        self._sides.clear()
+        if current is None:
+            return None
+        if prev is None or row.get("side") != self.right_tag:
+            return "side_after_gap"
+        scale = min(prev.scale, current.scale)
+        if (max(prev.scale, current.scale) > 1.40 * scale
+                or dist(prev.wrist, current.wrist) > .50 * scale):
+            return "shift_after_gap"
+        self.release_bridges += 1
+        return None
 
     def _loss_reason(self, t):
         # Only credit a downward exit when the wrist crossed toward the
@@ -214,6 +247,15 @@ class Tracker:
         jump = current and prev and (dist(prev.wrist,current.wrist) > .70*min(prev.scale,current.scale)
                                      or max(prev.scale,current.scale) > 1.60*min(prev.scale,current.scale))
         gap = self._last_good is not None and t-self._last_good > MAX_GAP_S+EPS
+        if self.recover_open and self.state == "armed":
+            # A valid previous fist establishes _last_good before this branch.
+            reason = self._release_gap(row, t, current, prev, jump)
+            if reason:
+                self.release_reset = reason
+                self._clear()
+                self._last_pose = None
+                return Output(self.state)
+            gap = False
         if row["count"] > 1 or jump or gap:
             if self.state == "active":
                 if row["count"] > 1 or jump:
@@ -235,6 +277,8 @@ class Tracker:
                     self._start = t
                 if t-self._start >= HOLD_S-EPS and self._right_hand(self.fist_tag):
                     self.state, self._armed_at = "armed", t
+                    self.release_reset = None
+                    self.release_max_gap_ms = self.release_bridges = 0
                     return Output(self.state, "arm")
             else:
                 self._start = None
@@ -242,6 +286,8 @@ class Tracker:
             if self._fist(current) and self._right_hand(self.fist_tag):
                 self._armed_at = t
             if t-self._armed_at > 1.25:
+                if self.recover_open:
+                    self.release_reset = "open_unconfirmed"
                 self._clear()
             elif not self._palm_open(current, FACE_START):
                 self._angles.clear()

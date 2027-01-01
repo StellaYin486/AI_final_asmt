@@ -17,7 +17,7 @@ WORK = ROOT / "work"
 VENV = ROOT / ".venv"
 PY = VENV / "bin/python"
 FOCUS = ROOT / "tools/focus"
-PLAY = ROOT / "实时手势练习场.command"
+PLAY = ROOT / "自动结印.command"
 MANIFEST = WORK / "player-assets-v1.json"
 SDK = ROOT / ".tools/dotnet"
 STEAM = Path.home() / "Library/Application Support/Steam/steamapps/common/tModLoader"
@@ -118,7 +118,8 @@ def prepare_files(sdk, install_sdk, archive):
             run("/usr/bin/tar", "-xzf", package, "-C", stage)
             need((stage / "dotnet").is_file() and not sdk.exists(), "SDK 解压或目标目录异常")
             stage.rename(sdk)
-    for item in (FOCUS, PLAY, ROOT / "宿傩挑战.command", ROOT / "课程联测.command", ROOT / "课程拍摄.command"):
+    for item in (FOCUS, PLAY, ROOT/"按键版练习场.command", ROOT/"实时手势练习场.command",
+                 ROOT/"宿傩挑战.command", ROOT/"课程联测.command", ROOT/"课程拍摄.command"):
         if not os.access(local(item), os.X_OK):
             item.chmod(item.stat().st_mode | 0o100)
 
@@ -169,7 +170,14 @@ def package_mods(game):
                 "-build", ROOT / mod, cwd=game, env=env)
         for name in ("FocusProbe", "RoofDuel", "FocusBench"):
             need((mods / (name + ".tmod")).stat().st_size > 0, f"模组打包失败 {name}")
-    print("通过 · FocusProbe / RoofDuel / FocusBench 隔离打包", flush=True)
+        cache = local(WORK / "ready")
+        cache.mkdir(exist_ok=True)
+        for name in ("FocusProbe.tmod", "RoofDuel.tmod", "FocusBench.tmod"):
+            local(cache / name)
+            os.replace(mods / name, cache / name)
+        local(cache / "build.json")
+        run(PY, "-IB", "tools/ready_mods.py", "--refresh")
+    print("通过 · FocusProbe / RoofDuel / FocusBench 隔离打包和启动缓存", flush=True)
 
 
 def write_launcher(dest, game, sdk):
@@ -185,7 +193,7 @@ export FOCUS_ONSET=svm
 ./.venv/bin/python -I tools/prepare_player_mac.py --check --tml "$TMLHome" --sdk-root "$DOTNET_ROOT"
 if [[ "$#" -eq 1 && "$1" == --check ]]; then exit 0; fi
 if [[ "$#" -ne 0 ]]; then echo '仅支持 --check 或直接双击启动' >&2; exit 2; fi
-exec ./实时手势练习场.command
+exec ./自动结印.command
 """
     run("/bin/bash", "-n", input=script, text=True)
     write_new(dest, script.encode(), 0o700)
@@ -195,7 +203,7 @@ exec ./实时手势练习场.command
 
 def main():
     parser = argparse.ArgumentParser(description="在 Apple Silicon Mac 上准备独立练习场，全程不取景、不启动游戏")
-    parser.add_argument("--assets", type=Path, help="已授权的 游戏演示资源.zip")
+    parser.add_argument("--assets", type=Path, help="可选的本地演示资源包。省略时默认生成独立的几何演示资源")
     parser.add_argument("--tml", type=Path, default=os.getenv("TMLHome") or STEAM, help="含 tModLoader.dll 的目录")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--install-sdk", action="store_true", help="按需从 Microsoft 下载到 .tools/dotnet")
@@ -228,8 +236,6 @@ def main():
     if not args.check:
         run("/usr/bin/xcrun", "--find", "clang")
         WORK.mkdir(exist_ok=True)
-    assets(args.assets.expanduser() if args.assets else None)
-    if not args.check:
         prepare_files(sdk, args.install_sdk, args.sdk_archive)
     verify(TASK, TASK_HASH)
     need(os.access(PLAY, os.X_OK) and os.access(FOCUS, os.X_OK), "缺少执行权限，请重新运行配置命令")
@@ -237,9 +243,20 @@ def main():
     need(version.startswith("8.0.4"), f"请核对 global.json，当前 .NET SDK 为 {version}")
     print(f"通过 · 编译 SDK {version}，游戏目录 {game}", flush=True)
     python_setup(args.check)
+    public = WORK / "public-practice.json"
+    if args.assets or MANIFEST.exists():
+        need(not public.exists(), "此目录已安装公开演示素材。请在干净副本导入本机资源。")
+        assets(args.assets.expanduser() if args.assets else None)
+    elif args.check:
+        need(public.is_file(), "本机尚未配置，请先执行不含 --check 的准备命令。")
+        run(PY, "-IB", "tools/demo_skin.py", "--check")
+    else:
+        run(PY, "-IB", "tools/demo_skin.py")
     if not args.check:
         package_mods(game)
+        run(PLAY, "--check")
         write_launcher(args.launcher.expanduser().absolute(), game, sdk)
+    run(PY, "-IB", "tools/ready_mods.py")
     print("本机准备检查通过 · 未打开相机、未进入游戏，真人联动另行验收")
 
 

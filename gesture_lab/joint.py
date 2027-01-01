@@ -104,7 +104,7 @@ class Tracker:
     task name. A veto cannot force a different skill to fire.
     """
     def __init__(self, width, height, config, *, voice_s=VOICE_S, invert_x=False,
-                 classify=None):
+                 classify=None, continuous=False):
         self.cfg = dict(config)
         self.rule = self.cfg.get("rule", VERSION)
         if self.rule not in RULES:
@@ -122,7 +122,10 @@ class Tracker:
         self.voice_s, self.invert_x = voice_s, invert_x
         self.classify = classify
         self.state, self.skill, self.locked_at = "waiting", None, None
-        self._last, self._deadline, self._seq = None, WAIT_S, 0
+        # Only the search phase may be open-ended. Once locked all existing
+        # charge, release, seal and tracking limits remain unchanged.
+        self.continuous = continuous
+        self._last, self._deadline, self._seq = None, (float("inf") if continuous else WAIT_S), 0
         self._recent = deque(maxlen=128)
         self._reset_candidates()
 
@@ -134,9 +137,12 @@ class Tracker:
             tracker = purple_track.Tracker if self.rule == V2 else purple_track.StableTracker
             purple = tracker(*size, self.cfg["left_tag"])
         self._left = {"red": red4.Tracker(*size), "purple": purple}
+        if self.continuous:
+            for candidate in self._left.values():
+                candidate.window_s = float("inf")
         self._blue = blue2.Tracker(*size, mirrored=self.cfg["mirrored"],
                                    right_tag=self.cfg["right_tag"], fist_tag=self.cfg["fist_tag"],
-                                   invert_x=self.invert_x)
+                                   invert_x=self.invert_x, recover_open=self.continuous)
         self._void = void_rule(self.rule).Tracker(
             *size, right_tag=self.cfg["right_tag"], voice_s=self.voice_s)
         self._recent.clear()
@@ -144,6 +150,11 @@ class Tracker:
     @property
     def done(self):
         return self.state in ("cast", "cancelled", "ended")
+
+    def blue_release_info(self):
+        """Coarse, per-action diagnostics only. No coordinates or camera frames."""
+        return (self._blue.release_reset or "none", self._blue.release_max_gap_ms,
+                self._blue.release_bridges)
 
     def _emit(self, t, kind, *, reason=None, charge=None, axis=0., tracked=False):
         self._seq += 1

@@ -18,8 +18,13 @@ class Detector:
     def __init__(self):
         vision = mp.tasks.vision
         model = ROOT / "models/hand_landmarker.task"
+        # The Windows C API can misread non-ASCII profile paths. Keep the input
+        # bytes alive as long as the detector, leaving the Mac path untouched.
+        self._windows_asset = model.read_bytes() if os.name == "nt" else None
+        options = (mp.tasks.BaseOptions(model_asset_buffer=self._windows_asset)
+                   if self._windows_asset is not None else mp.tasks.BaseOptions(model_asset_path=str(model)))
         self.detector = vision.HandLandmarker.create_from_options(vision.HandLandmarkerOptions(
-            base_options=mp.tasks.BaseOptions(model_asset_path=str(model)),
+            base_options=options,
             running_mode=vision.RunningMode.VIDEO, num_hands=2))
         self.last_ms = -1
 

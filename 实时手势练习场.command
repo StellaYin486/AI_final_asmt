@@ -1,5 +1,5 @@
 #!/bin/bash
-set -eu
+set -euo pipefail
+umask 077
 cd "$(dirname "$0")"
-unset FOCUS_DUEL FOCUS_DUEL_TEST FOCUS_FILM FOCUS_STRESS FOCUS_COURSE
-exec ./tools/focus gesture-range
+exec ./自动结印.command "$@"

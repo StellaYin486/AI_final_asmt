@@ -237,6 +237,7 @@ internal static partial class Program
         GuardCases();
         await Wire();
         await BlueWire();
+        await WatchCases();
         Console.WriteLine($"{count} groups passed");
     }
 }

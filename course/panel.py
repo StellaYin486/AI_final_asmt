@@ -1,5 +1,6 @@
 """Course-only lower panel. Composited locally underneath a full, uncropped preview."""
 from functools import lru_cache
+import os
 from pathlib import Path
 
 import cv2
@@ -17,6 +18,12 @@ MINT, PAPER, MUTED, HONEY = "#6EF2CF","#F5F9FF","#B3C4D9","#FFD28A"
 
 @lru_cache(maxsize=24)
 def font(size, bold=False):
+    if os.name == "nt":
+        directory=Path(os.environ.get("WINDIR",r"C:\Windows"))/"Fonts"
+        for name in (["msyhbd.ttc"] if bold else []) + ["msyh.ttc","msyh.ttf","simhei.ttf","simsun.ttc","Deng.ttf","segoeui.ttf"]:
+            if (directory/name).is_file():
+                return ImageFont.truetype(str(directory/name),size)
+        return ImageFont.load_default(size=size)
     names = ["STHeiti Medium.ttc" if bold else "STHeiti Light.ttc","PingFang.ttc"]
     for name in names:
         p = Path("/System/Library/Fonts") / name

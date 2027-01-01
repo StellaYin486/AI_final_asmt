@@ -33,6 +33,7 @@ public sealed partial class FocusSystem : ModSystem
     public override void Load()
     {
         if (Main.dedServ) return;
+        ConfigureWatch();
         key = KeybindLoader.RegisterKeybind(Mod, "ToggleFocus", "G");
         changeAttack = KeybindLoader.RegisterKeybind(Mod, "ChangeAttack", "V");
         On_NPC.UpdateNPC += UpdateTarget;
@@ -114,7 +115,7 @@ public sealed partial class FocusSystem : ModSystem
     {
         if (Main.dedServ) return;
         if (Main.instance.IsActive) stateHidden=false;
-        if (Blocked)
+        if (Blocked || UIBlocksWatch)
         {
             ink?.Interrupt();
             melee?.Interrupt();

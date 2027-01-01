@@ -1,0 +1,151 @@
+{
+  "version": "0.12.1",
+  "protocol": "FOCUS/2",
+  "model": "SVM",
+  "people": 1,
+  "platform": "Mac arm64",
+  "mode": "前台自动识别。G 暂停和恢复。控制历史结果保存在 live-mac.json。",
+  "replay": {
+    "kind": "旧关键点连续回放，相邻动作间添加 1.1 秒空输入。按每段预期技能和施放次数评分。训练批次参与了调试。",
+    "batches": [
+      {
+        "split": "train_desk",
+        "n": 30,
+        "requested": 19,
+        "correct": 18,
+        "suppress": 11,
+        "silent": 11
+      },
+      {
+        "split": "train_angle",
+        "n": 30,
+        "requested": 19,
+        "correct": 17,
+        "suppress": 11,
+        "silent": 11
+      },
+      {
+        "split": "train_light",
+        "n": 30,
+        "requested": 19,
+        "correct": 19,
+        "suppress": 11,
+        "silent": 11
+      },
+      {
+        "split": "val",
+        "n": 30,
+        "requested": 19,
+        "correct": 19,
+        "suppress": 11,
+        "silent": 11
+      },
+      {
+        "split": "test",
+        "n": 40,
+        "requested": 24,
+        "correct": 23,
+        "suppress": 16,
+        "silent": 16
+      }
+    ],
+    "note": "复查更新前后 160 段的锁定、施放、结束时刻均相同。5 段保持握拳的取消略晚，均无施放。"
+  },
+  "live_before": {
+    "kind": "首次自由体验，尚未延长苍的短时容错",
+    "locks": [
+      "red",
+      "purple",
+      "void",
+      "blue",
+      "blue"
+    ],
+    "game_casts": [
+      "red",
+      "purple",
+      "void",
+      "blue"
+    ],
+    "miss": "第 4 次锁定苍，玩家确认张掌，未释放。此处无逐帧追踪，未能确定原因。"
+  },
+  "live_after": {
+    "kind": "苍与 G 的专项补测，两次意图释放和一次主动取消",
+    "max_gap_ms": 180,
+    "blue": [
+      {
+        "lock_order": 1,
+        "player_intent": "cast",
+        "max_tracking_gap_ms": 67,
+        "recovered": 0,
+        "detector_reset": "none",
+        "game_shots": 1,
+        "blue_control_ms": 7432,
+        "axis_states": [
+          "Zero",
+          "Right",
+          "Zero",
+          "Left",
+          "Zero"
+        ]
+      },
+      {
+        "lock_order": 2,
+        "player_intent": "cancel",
+        "max_tracking_gap_ms": 200,
+        "recovered": 0,
+        "detector_reset": "track_gap",
+        "game_shots": 1
+      },
+      {
+        "lock_order": 3,
+        "player_intent": "cast",
+        "max_tracking_gap_ms": 133,
+        "recovered": 1,
+        "detector_reset": "none",
+        "game_shots": 2,
+        "blue_control_ms": 1112,
+        "axis_states": [
+          "Zero"
+        ]
+      }
+    ],
+    "pause": {
+      "state": "idle",
+      "paused_ms": [
+        10630,
+        632
+      ],
+      "resume_to_watching_ms": [
+        49,
+        51
+      ],
+      "extra_casts": 0,
+      "last_pause": "退出前第三次暂停，未恢复"
+    }
+  },
+  "pause_replay": {
+    "kind": "已有的 15 段苍训练数据，每段模拟两种断开时机",
+    "phases": [
+      "LOCK",
+      "CAST"
+    ],
+    "passed": 30,
+    "total": 30,
+    "conditions": "暂停 60 帧不调用检测器，恢复保持旧拳 45 帧不重复锁定，空手 15 帧后完整重放一次，只出招一次。"
+  },
+  "caveat": "以上来源分开统计。只测试了一名玩家，未测持续自然游玩中的每小时误触率。连接恢复间隔不等于动作到屏显的端到端延迟。没有摄像头帧、手部坐标或录音。",
+  "sha256": {
+    "ai_backend/gesture_link.py": "39e832fbc23430fc3e99872f3fb5ddfe3a202de8b0276096561a209a48334ddb",
+    "ai_backend/always.py": "79d6355b92411f2c5e153f4400b2cab2f1ed73c67a4663ca2c8c59a910ddfb96",
+    "ai_backend/personal_model.py": "fe449120ace5302e84139248345bf53dd3c3bac98f065235445f556bb059b5ea",
+    "gesture_lab/blue.py": "7fec59c9600153e18f640163d80ffec3c39d3d57f31276e2cf69a11a5a36b9f6",
+    "gesture_lab/joint.py": "f9ae26ff6fa3e12f42ac8ed25e487f19e73a9d8290595c8184d3accc0168db93",
+    "gesture_lab/onset_model.py": "0da4ddaae93095aa0ed84e485b33c6d12f7822fe75c087773c5d77988e8472de",
+    "FocusProbe/AutoCast.cs": "89b9e56056457c58e9ec0cdf014dd92471b1dc716372bdac8b6c4582814b43c8",
+    "FocusProbe/PracticeBridge.cs": "52c3335634b2aecc662ee2b05277de2506b67ca9e89614c468ae53b059edcd2a",
+    "FocusProbe/PracticeTrial.cs": "d9562644906f7b2a97c6f1e4e82987e354afec8db8cd32ad3b6dcf4a5499d0da",
+    "FocusProbe/PracticeRange.cs": "a18ea4e0d153d47b68448a7a6fd792e2481c085b4c090e3f4d99a672970d109f",
+    "models/onset-v1/svm.joblib": "81843da70acc0c28a444c5ef416de9ead07f24a3be165e29f776a8f64318fb48",
+    "course/data/onsets-v1.json": "c71e88f6406fac951915d1bb7dc6e8216f0bc5389389462413b6c0b9a9e0bf7d"
+  }
+}

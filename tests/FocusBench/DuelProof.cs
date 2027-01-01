@@ -255,18 +255,18 @@ public sealed partial class TestSession
         if(f.LiveBlocks<2 || f.SoundFailures>0 || f.ReducedFx && f.ScreenKicks!=0 || !f.ReducedFx && f.ScreenKicks<2)
             throw new InvalidOperationException("Missing blocks or impacts: "+message);
         if(script=="1" && (f.DuelStage!="Victory" || f.DuelBreaks!=1 || f.InkDirect<2 || f.DuelDodges<1 ||
-            f.PracticeShots!=2 || f.CastWords!=2 || f.HeartHits!=1 || f.PeakStrike!=999999 ||
+            f.PracticeShots!=2 || f.CastWords!=ExpectedLines(2) || f.HeartHits!=1 || f.PeakStrike!=999999 ||
             f.BattleKills!=1 || frozenSamples<90 || f.DuelWounds!=1))
             throw new InvalidOperationException("Duel 1 outcome mismatch: "+message);
         if(script=="2" && (f.DuelStage!="Defeat" || !f.DuelHigh || !arrowHeld || f.DuelSnuffed!=1 ||
             frozenSamples<172 || f.DuelWounds!=1 || f.PeakStrike!=999999 || Main.LocalPlayer.dead))
             throw new InvalidOperationException("Duel 2 outcome mismatch: "+message);
         if(script=="4" && (f.RedHits<1 || f.PulseHits<1 || f.DuelStage!="Victory" ||
-            f.DuelWounds!=2 || f.DuelBreaks!=0 || f.CastWords!=5 || f.HeartHits!=1 || f.PracticeShots!=5 || frozenSamples<245 ||
+            f.DuelWounds!=2 || f.DuelBreaks!=0 || f.CastWords!=ExpectedLines(5) || f.HeartHits!=1 || f.PracticeShots!=5 || frozenSamples<245 ||
             !taken.Contains("reversal") || !taken.Contains("pull")))
             throw new InvalidOperationException("Back-to-back casts or overlap mismatch: "+message);
         if(script=="5" && (f.MeleeFlashes!=4 || f.MeleeHits<8 || f.DuelStage!="Victory" || f.HeartHits!=1 ||
-            f.PulseHits<1 || f.RedHits<1 || f.CastWords!=4 || f.DuelDodges!=1 || firstSpecial!=1 || frozenSamples<90))
+            f.PulseHits<1 || f.RedHits<1 || f.CastWords!=ExpectedLines(4) || f.DuelDodges!=1 || firstSpecial!=1 || frozenSamples<90))
             throw new InvalidOperationException("Showcase sequence mismatch: "+message);
         if(script=="3" && (f.MeleeFlashes!=4 || f.MeleeHits<8))throw new InvalidOperationException("Duel 3 combo missed: "+message);
         Log("PASS duel proof "+script);

@@ -36,10 +36,18 @@ internal sealed class PracticeBridge : IDisposable
     }
 
     internal void Begin() => SwitchSession(true, false);
+
+    internal void Watch(string key)
+    {
+        if (key == null || key.Length != 32 || !Array.TrueForAll(key.ToCharArray(),
+             c => c is >= 'a' and <= 'f' or >= '0' and <= '9'))
+            throw new ArgumentException("Invalid auto session key.");
+        SwitchSession(true, false, key);
+    }
     internal void Cancel() => SwitchSession(false, false);
     public void Dispose() => SwitchSession(false, true);
 
-    private void SwitchSession(bool begin, bool dispose)
+    private void SwitchSession(bool begin, bool dispose, string key = null)
     {
         Session previous;
         lock (gate)
@@ -47,17 +55,20 @@ internal sealed class PracticeBridge : IDisposable
             if (disposed) return;
             disposed = dispose;
             previous = current;
-            current = begin ? new Session(port) : null;
+            current = begin ? new Session(port, key) : null;
         }
         if (previous != null) _ = previous.StopAsync();
     }
 
-    internal bool TryTake(out CastEvent value)
+    internal bool TryTake(out CastEvent value) => TryTake(out value, out _);
+
+    internal bool TryTake(out CastEvent value, out long arrival)
     {
         lock (gate)
         {
             value = default;
-            return current != null && current.TryTake(out value);
+            arrival = 0;
+            return current != null && current.TryTake(out value, out arrival);
         }
     }
 
@@ -69,7 +80,7 @@ internal sealed class PracticeBridge : IDisposable
 
     private sealed class Session
     {
-        private readonly Queue<CastEvent> inbox = new();
+        private readonly Queue<(CastEvent Event, long Received)> inbox = new();
         private CastEvent? latestAxis;
         private long firstAt, receivedAt;
         private int firstSource;
@@ -77,7 +88,7 @@ internal sealed class PracticeBridge : IDisposable
         private readonly CancellationTokenSource deadline = new(8500);
         private readonly Task worker;
 
-        internal Session(int port) => worker = Task.Run(() => RunAsync(port));
+        internal Session(int port, string key) => worker = Task.Run(() => RunAsync(port, key));
 
         // Preserve the ordered handshake. Steering is a current value rather
         // than a replay queue, and a stop supersedes any unread movement.
@@ -101,16 +112,22 @@ internal sealed class PracticeBridge : IDisposable
                 else
                 {
                     latestAxis = null;
-                    inbox.Enqueue(value);
+                    inbox.Enqueue((value, Now));
                 }
             }
         }
 
-        internal bool TryTake(out CastEvent value)
+        internal bool TryTake(out CastEvent value, out long arrival)
         {
             lock (inbox)
             {
-                if (inbox.TryDequeue(out value)) return true;
+                if (inbox.TryDequeue(out var item))
+                {
+                    (value, arrival) = item;
+                    return true;
+                }
+                value = default;
+                arrival = receivedAt;
                 if (!latestAxis.HasValue) return false;
                 value = latestAxis.Value;
                 latestAxis = null;
@@ -139,7 +156,7 @@ internal sealed class PracticeBridge : IDisposable
             finally { deadline.Dispose(); }
         }
 
-        private async Task RunAsync(int port)
+        private async Task RunAsync(int port, string key)
         {
             try
             {
@@ -148,7 +165,8 @@ internal sealed class PracticeBridge : IDisposable
                 await client.ConnectAsync(IPAddress.Loopback, port, token).ConfigureAwait(false);
                 using var stream = client.GetStream();
                 string id = Guid.NewGuid().ToString("N");
-                byte[] request = Encoding.ASCII.GetBytes($"FOCUS/2 {id} 0 BEGIN\n");
+                string verb = key == null ? "BEGIN" : "WATCH " + key;
+                byte[] request = Encoding.ASCII.GetBytes($"FOCUS/2 {id} 0 {verb}\n");
                 await stream.WriteAsync(request, token).ConfigureAwait(false);
 
                 byte[] chunk = new byte[256], line = new byte[160];
@@ -174,6 +192,17 @@ internal sealed class PracticeBridge : IDisposable
                         }
                         var reply = Parse(Encoding.ASCII.GetString(line, 0, used), id, seq, locked, castMs, lastMs);
                         token.ThrowIfCancellationRequested();
+                        if (key != null)
+                        {
+                            // Only a matching READY opens an idle watch. A charge
+                            // and a launched Blue keep the same finite bounds.
+                            if (reply.Kind == "READY") deadline.CancelAfter(Timeout.Infinite);
+                            if (reply.Kind == "LOCK")
+                            {
+                                if (reply.TimeMs != 0) throw new IOException("Bad WATCH time origin.");
+                                deadline.CancelAfter(PracticeTrial.WindowMs + 500);
+                            }
+                        }
                         Publish(reply);
                         if (reply.Kind is "CANCEL" or "ERROR" or "END") return;
                         if (reply.Kind == "LOCK") locked = reply;

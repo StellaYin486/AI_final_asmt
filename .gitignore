@@ -32,3 +32,16 @@ obj/
 课程提交/
 实机演示/
 FocusProbe/Assets/
+
+正式程序/
+自动结印版/
+Windows移植/
+*.dylib
+*.mp3
+*.m4a
+*.avi
+*.wld.bak
+*.plr.bak
+*.twld
+*.tplr
+*.pdf

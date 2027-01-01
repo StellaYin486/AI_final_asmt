@@ -52,12 +52,24 @@ class Request:
     tracked: bool = False
     seq: int = 0
     onset: object | None = None
+    origin_ms: int = 0
+
+    def wire(self, ms):
+        # WATCH may be idle for hours. Its event clock starts at LOCK, while
+        # the tracker keeps all original camera times and their differences.
+        return ms - self.origin_ms
 
 
 class LiveLink:
     """Poll before and after inference, including on disconnect or timeout."""
 
-    def __init__(self, port=PORT, *, clock=time.monotonic, log=print, model=None, trace=None, panel="off"):
+    def __init__(self, port=PORT, *, clock=time.monotonic, log=print, model=None, trace=None, panel="off", watch_key=None):
+        self.watch = None
+        if watch_key is not None:
+            from .always import Watch
+            if model is None or trace is not None or panel != "off":
+                raise ValueError("常开识别需要个人模型，且须与课程采集分开启动。")
+            self.watch = Watch(watch_key)
         self.panel = panel
         self.clock, self.log = clock, log
         self.model, self.trace = model, trace
@@ -110,6 +122,8 @@ class LiveLink:
         except OSError:
             self._drop("连接已断开")
             return False
+        if self.watch and body.startswith("CAST "):
+            self.watch.commands += 1
         if not body.startswith("AXIS "):
             self.log(f"round={self.rounds} seq={req.seq} {body}")
             self._trace("wire", body=body, sequence=req.seq)
@@ -137,7 +151,7 @@ class LiveLink:
         self.buffer.extend(block)
         if b"\n" not in block and len(self.buffer) < MAX_LINE:
             return
-        match = BEGIN.fullmatch(self.buffer)
+        match = (self.watch.begin if self.watch else BEGIN).fullmatch(self.buffer)
         if not match:
             self._drop()
             return
@@ -145,7 +159,10 @@ class LiveLink:
         start = self.clock()
         self.latest = None
         self.last_outcome, self.notice, self.rejected = "", "", False
-        self.current = Request(match[1].decode("ascii"), start, start + joint.WAIT_S)
+        if self.watch:
+            self.watch.connect()
+        self.current = Request(match[1].decode("ascii"), start,
+                               float("inf") if self.watch else start + joint.WAIT_S)
         self._send("READY")
 
     def poll(self):
@@ -156,7 +173,7 @@ class LiveLink:
         req = self.current
         if req and self.clock() >= req.deadline:
             if req.blue_ms is not None:
-                self._send(f"END blue {req.blue_ms + CONTROL_MS}")
+                self._send(f"END blue {req.wire(req.blue_ms + CONTROL_MS)}")
                 self._drop("苍 · 已收招")
             else:
                 self._send("CANCEL")
@@ -173,11 +190,15 @@ class LiveLink:
         self.poll()
         if not self.accepts(req, captured):
             return
+        if self.watch and not self.watch.allow(captured, width, height, hands):
+            req.last_frame = round(captured - req.start, 6)
+            return
         if req.tracker is None:
             if self.model is not None:
                 from .personal_model import Onset
                 req.onset = Onset(self.model, width, height, CALIBRATION)
-            req.tracker = joint.Tracker(width, height, CALIBRATION, classify=req.onset)
+            req.tracker = joint.Tracker(width, height, CALIBRATION, classify=req.onset,
+                                        continuous=self.watch is not None)
         elif (width, height) != (req.tracker.width, req.tracker.height):
             self._send("ERROR")
             self._drop("相机尺寸变化")
@@ -214,6 +235,10 @@ class LiveLink:
                         prediction=self.latest if gate else None,
                         proposal=bool(gate and gate.called), event=event)
         if event:
+            if (self.watch and event["skill"] == "blue" and event["event"] in ("cast", "cancel")):
+                reset, gap, bridges = req.tracker.blue_release_info()
+                self.log(f"blue_release round={self.rounds} result={event['event']} "
+                         f"reset={reset} max_gap_ms={gap} recovered={bridges}")
             if event["event"] in ("cancel", "end"):
                 self.log(f"detail round={self.rounds} cause={event['reason']} t={event['t']:.6f}")
             self._publish(req, event)
@@ -227,7 +252,9 @@ class LiveLink:
         elif kind == "lock":
             req.locked_ms = ms
             req.deadline = self.clock() + joint.CHARGE_S
-            self._send(f"LOCK {skill} {ms}")
+            if self.watch:
+                req.origin_ms = ms
+            self._send(f"LOCK {skill} {req.wire(ms)}")
         elif kind == "cast":
             elapsed = ms - req.locked_ms
             # Floor motion onset for early Purple/Red. The seal is held
@@ -237,7 +264,7 @@ class LiveLink:
                 self._send("CANCEL")
                 self._drop("本轮已过期")
                 return
-            if not self._send(f"CAST {skill} {ms} {charge}"):
+            if not self._send(f"CAST {skill} {req.wire(ms)} {charge}"):
                 return
             if skill == "blue":
                 req.blue_ms = req.last_ms = ms
@@ -248,15 +275,26 @@ class LiveLink:
         elif kind in ("axis", "end"):
             bound = req.blue_ms + CONTROL_MS
             if kind == "end" or ms >= bound:
-                self._send(f"END blue {min(bound, max(req.last_ms + 1, ms))}")
+                self._send(f"END blue {req.wire(min(bound, max(req.last_ms + 1, ms)))}")
                 self._drop("苍 · 已收招")
             elif ms > req.last_ms:
                 req.last_ms, req.tracked = ms, bool(e["tracked"])
                 req.axis = max(-1000, min(1000, round(e["axis"]*1000))) if req.tracked else 0
-                self._send(f"AXIS blue {ms} {req.axis} {int(req.tracked)}")
+                self._send(f"AXIS blue {req.wire(ms)} {req.axis} {int(req.tracked)}")
+
+    def watch_transition(self):
+        # A normal CAST/CANCEL ends a single request. The next WATCH can
+        # arrive a frame later. Do not flash "paused" for this interval.
+        return bool(self.watch and not self.current and self.notice
+                    and self.notice not in ("本轮结束", "连接已断开")
+                    and self.clock() < self.until)
 
     def status(self):
         req = self.current
+        if self.watch and not req:
+            if self.watch_transition():
+                return self.notice, 0.
+            return ("识别暂停  ·  回到游戏或按 G 恢复" if self.watch.attached else "等待进入练习场", 0.)
         if not req:
             return (self.notice if self.clock() < self.until else "仅预览  ·  G 开始识别", 0.)
         if req.blue_ms is not None:
@@ -264,6 +302,10 @@ class LiveLink:
                       else ("向左" if req.axis < 0 else "向右"))
             return "苍  ·  " + action, abs(req.axis)/1000
         if req.locked_ms is None:
+            if self.watch:
+                if self.watch.await_release:
+                    return "请松印  ·  张开五指或放下手", 0.
+                return "自动结印  ·  G 暂停", 0.
             return "识别中", 0.
         skill = req.tracker.skill
         if skill == "blue":
@@ -276,10 +318,12 @@ class LiveLink:
 
 
 def process_frame(link, detector, bgr, captured):
-    """Run at most one local detection per fresh frame, only after BEGIN."""
+    """Run at most one local detection per fresh frame, only on a live game request."""
     import cv2
     req = link.poll()
     if not link.accepts(req, captured):
+        return cv2.flip(bgr, 1), []
+    if link.watch and not link.watch.due(captured, req.locked_ms is not None):
         return cv2.flip(bgr, 1), []
     link.inferences += 1
     frame, hands, detect_ms = detector.detect(bgr)

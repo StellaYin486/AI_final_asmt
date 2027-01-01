@@ -54,13 +54,27 @@ public sealed partial class TestSession
         f.StartLivePractice(meleeTargets);
         Log("arena reset");
     }
+    // A build with no dialogue still has all 25 impact sounds. Check the
+    // declared local pack independently of what the sound loader reports.
+    private static int ExpectedLines(int withDialogue)
+    {
+        string dir=Environment.GetEnvironmentVariable("FOCUS_VOICE_ROOT");
+        if(string.IsNullOrEmpty(dir) || !System.IO.Directory.Exists(dir))return 0;
+        int count=0;
+        foreach(string skill in new[]{"Red","Blue","Purple","Void"})
+        foreach(string phase in new[]{"Lock","Cast"})
+            if(System.IO.File.Exists(System.IO.Path.Combine(dir,skill+phase+".wav")))count++;
+        if(count!=0 && count!=8)
+            throw new InvalidOperationException($"Incomplete local dialogue for scripted check: {count}/8");
+        return count==8 ? withDialogue : 0;
+    }
     private void CheckReset(FocusSystem f)
     {
         ReturnToLane();
         if(!f.BattleActive || !f.LiveReady || !f.MeleeMode || f.BattleHits!=0 || f.MeleeChain!=0 ||
             f.InkShots!=0 || f.MeleeStage!="Idle" || f.ImpactCount!=0 || f.SoundFailures!=0 ||
-            f.SampleCount!=8 || Vector2.Distance(Main.LocalPlayer.MountedCenter,laneOrigin)>1)
-            throw new InvalidOperationException("Failed to restore the isolated lane.");
+            f.SampleCount!=ExpectedLines(8) || Vector2.Distance(Main.LocalPlayer.MountedCenter,laneOrigin)>1)
+            throw new InvalidOperationException($"Failed to restore the isolated lane. voices={f.SampleCount}/{ExpectedLines(8)}, audioErrors={f.SoundFailures}, ready={f.LiveReady}");
         foreach(var n in meleeTargets)
             if(!n.active || n.life!=n.lifeMax)throw new InvalidOperationException("Target revival failed");
         Log("PASS arena reset");

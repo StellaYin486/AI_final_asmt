@@ -39,7 +39,8 @@ def open_preview(resources, link):
     # Fail before launching the game if even the first frame isn't available.
     if not _preview_frame(link, camera, detector):
         raise RuntimeError("相机预览未打开。")
-    print(f"{camera.name} · 127.0.0.1:{link.port} · 仅预览，游戏内按 G 后识别。", flush=True)
+    mode = "自动结印，按 G 暂停或恢复识别。" if getattr(link, "watch", None) else "仅预览，游戏内按 G 后识别。"
+    print(f"{camera.name} · 127.0.0.1:{link.port} · {mode}", flush=True)
     return camera, detector
 
 

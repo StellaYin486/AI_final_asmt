@@ -163,7 +163,7 @@ public sealed partial class TestSession
         foreach(var save in details)save();
         if(f.PoseCount<30 || f.BattleKills<2 || f.RedHits<2 || (Stress?f.HeartHits<2:f.HeartHits!=1) ||
             (f.CityEnabled && (f.PeakStrike!=999999 || f.JoinedPulses<3)) ||
-            f.PulseHits<3 || f.SoundFailures!=0 || f.SampleCount!=8 || f.Words!=11 || f.CastWords!=5 ||
+            f.PulseHits<3 || f.SoundFailures!=0 || f.SampleCount!=ExpectedLines(8) || f.Words!=ExpectedLines(11) || f.CastWords!=ExpectedLines(5) ||
             f.SoundsStarted<20 || !f.ReducedFx && f.ScreenKicks<5 || f.ReducedFx && f.ScreenKicks!=0)
             throw new Exception("Battle verification failed. "+row);
         Log("PASS impact");

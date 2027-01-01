@@ -18,7 +18,7 @@ public sealed partial class TestSession
     private readonly Action[] saveFrames = new Action[5];
     private int liveStationary;
     private bool liveReadySeen, liveLocked, liveEffect, liveFrozen, liveShattered;
-    private bool firstMeleeMode;
+    private bool firstMeleeMode, autoProof;
 
     // Manual diagnostics are limited to state changes. Exclude player input,
     // precise positions, analog values and any range or camera images.
@@ -35,6 +35,8 @@ public sealed partial class TestSession
         string state = f.LivePracticeEnabled
             ? $"state={f.PracticeStage} skill={(string.IsNullOrEmpty(f.LiveSkill) ? "-" : f.LiveSkill)} effect={effect} shots={f.PracticeShots} melee={f.MeleeMode}"
             : "state=Off";
+        // Record only mode transitions, never physical keyboard events.
+        if (f.AutoCasting) state += $" paused={f.AutoPaused} watching={f.AutoWatching}";
         if (prior == state) return;
         prior = state;
         Log($"manualGesture tick={world} {state} utcMs={CourseNow}");
@@ -49,7 +51,8 @@ public sealed partial class TestSession
         var cursor = targetPoint - Main.screenPosition;
         Main.mouseX = (int)cursor.X;
         Main.mouseY = (int)cursor.Y;
-        Main.mouseLeft = false;
+        Main.mouseLeft = autoProof && autoStep == 0 && clock.Elapsed.TotalSeconds>.25 &&
+            ModContent.GetInstance<FocusSystem>().InkShots < 3;
     }
 
     private void GestureCheck()
@@ -74,6 +77,15 @@ public sealed partial class TestSession
                 Main.OnPostDraw -= Run;
                 return;
             }
+            if (Environment.GetEnvironmentVariable("FOCUS_CONTINUOUS")=="1")
+            {
+                if(!f.AutoCasting) throw new InvalidOperationException("Automatic launch was not armed");
+                autoProof=true;
+                switchPending=true;
+                stage=4;
+                clock.Restart();
+                return;
+            }
             if(ScriptedMatch)
             {
                 stage=9;clock.Restart();
@@ -88,6 +100,7 @@ public sealed partial class TestSession
             clock.Restart();
             return;
         }
+        if(autoProof){CheckWatch(f,t);return;}
         if(stage==9 && ScriptedMatch){MatchCheck(f,t);return;}
         if (!f.LivePracticeEnabled || Main.LocalPlayer.dead || t > 23)
             throw new InvalidOperationException($"Gesture stalled at round={attempt} state={f.PracticeStage}");

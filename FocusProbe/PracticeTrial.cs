@@ -105,6 +105,17 @@ internal sealed class PracticeTrial
     internal bool Begin(long now, PracticeSkill? restrictTo = null) => Start(now, restrictTo, false);
     internal bool BeginLive(long now) => Start(now, null, true);
 
+    // A passive subscription is never a pending action. Only after receiving
+    // a fresh LOCK does it acquire the character's combat input.
+    internal bool LockFromWatch(CastEvent e, long arrival, long now)
+    {
+        if (e.Kind != "LOCK" || e.TimeMs != 0 || now < arrival || now-arrival > 180 ||
+            !Enum.IsDefined(e.Skill) || !BeginLive(arrival)) return false;
+        Accept(new CastEvent("READY"), arrival, default);
+        Accept(e, now, default);
+        return Stage == CastStage.Charging;
+    }
+
     private bool Start(long now, PracticeSkill? restrictTo, bool liveInput)
     {
         if (!(liveInput ? CanStartLive : CanStart)) return false;

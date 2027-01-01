@@ -161,6 +161,7 @@ public sealed partial class FocusSystem
 
     private void CancelPractice()
     {
+        EndWatch();
         if (trial.Busy) replay.Cancel();
         audio?.CancelLock();
         trial.Cancel();
@@ -206,9 +207,13 @@ public sealed partial class FocusSystem
         // Keep drawing, arm pose and commit on the same input sample, even
         // when tML temporarily switches the mouse into UI coordinates.
         PracticeAim = SampleAim();
-        // G only starts a new request. During recognition and steering we
-        // still consume the current session, including on a repeated G.
-        if (key.JustPressed && (LivePracticeEnabled ? trial.BeginLive(now) : trial.Begin(now, practiceSkill)))
+        if (AutoCasting)
+        {
+            if (!PollWatch(now)) return;
+            now = Now;
+        }
+        // Preserve the original G contract for other worlds and guided runs.
+        else if (key.JustPressed && (LivePracticeEnabled ? trial.BeginLive(now) : trial.Begin(now, practiceSkill)))
         {
             ink?.Interrupt();
             melee?.Interrupt();
@@ -218,8 +223,13 @@ public sealed partial class FocusSystem
             return;
         }
         if (StaleInput(now)) { CancelPractice(); return; }
-        while (trial.Listens && replay.TryTake(out var message))
+        while (trial.Listens && replay.TryTake(out var message, out long arrival))
         {
+            if (AutoCasting && message.Kind == "CAST" && now-arrival > 180)
+            {
+                CancelPractice();
+                return;
+            }
             // This drill simulates waiting only. No replay can fire a spell.
             if (!LivePracticeEnabled && ink != null && guard == null && message.Kind is "LOCK" or "CAST")
             {
@@ -251,12 +261,12 @@ public sealed partial class FocusSystem
         if (!PracticeEnabled) return;
         if (!InWorld) { EndPractice(); return; }
         long now = Now;
-        if (Blocked || StaleInput(now)) CancelPractice();
+        if (Blocked || UIBlocksWatch || StaleInput(now)) CancelPractice();
         var pos = voidRange ? Main.LocalPlayer.Bottom : Origin;
         float radius = voidRange ? (new Vector2(Main.screenWidth, Main.screenHeight) /
             Main.GameViewMatrix.Zoom).Length() * .55f : 0f;
         int before=trial.Shots;
-        trial.WorldStep(now, !Blocked, new Vec(pos.X, pos.Y), Touching, radius);
+        trial.WorldStep(now, !Blocked && !UIBlocksWatch, new Vec(pos.X, pos.Y), Touching, radius);
         BattleTick(before);
         melee?.Update(PracticeAim, Blocked || trial.Busy);
         ink?.Update(Origin, PracticeAim, Blocked || trial.Busy || MeleeMode);
